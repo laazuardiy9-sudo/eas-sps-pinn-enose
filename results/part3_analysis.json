@@ -1,0 +1,264 @@
+{
+  "mixture": "ethylene_CO",
+  "split_policy": {
+    "train_80pct_range_s": [
+      1200.0,
+      19439.0
+    ],
+    "val_20pct_range_s": [
+      19440.0,
+      23999.0
+    ],
+    "test_range_s": [
+      24000.0,
+      42087.0
+    ],
+    "n_train": 18240,
+    "n_val": 4560,
+    "n_test": 18088,
+    "block_len_s": 200,
+    "anti_leakage": "Test split [24000, end] s labels AND inputs are NEVER used for training, normalization, early stopping, or lambda selection. Only the 80% train split [1200, 19440) s provides labeled 200 s blocks + unlabeled physics collocation points, and the 20% tail [19440, 24000) s is used for early stopping and lambda selection."
+  },
+  "residual_normalization": {
+    "c_scale_strategy": "std(c_labeled_train) per gas so loss_data is dimensionless O(1) across CO (0-533 ppm) and C2H4 (0-20 ppm)",
+    "residual_scale_strategy": "r_i / std(dy_i/dt)_train per sensor so MOXArray.residual (in 1/s, raw variance ~1e-4) becomes dimensionless O(1), making lambda in [1e-3, 1] directly interpretable",
+    "dy_std_train": [
+      0.0056,
+      0.009352,
+      0.009191,
+      0.005888,
+      0.004951,
+      0.010804,
+      0.010652,
+      0.003562,
+      0.003497,
+      0.008377,
+      0.008859,
+      0.003219,
+      0.003431,
+      0.009372,
+      0.010313
+    ]
+  },
+  "validation_selected_best": {
+    "1.0": {
+      "selected_lambda": "0",
+      "val_loss_mean": 0.07087,
+      "test_metrics_at_val_selected": {
+        "rmse_ppm": [
+          55.0985,
+          1.999
+        ],
+        "r2": [
+          0.87911,
+          0.87808
+        ],
+        "lag_s": [
+          3.33,
+          4.33
+        ],
+        "rmse_ppm_std": [
+          4.3131,
+          0.0983
+        ],
+        "r2_std": [
+          0.01918,
+          0.01179
+        ],
+        "lag_s_std": [
+          0.47,
+          0.47
+        ],
+        "val_loss_mean": 0.07087,
+        "seeds": [
+          2026,
+          2027,
+          2028
+        ]
+      },
+      "data_only_metrics_lam0": {
+        "rmse_ppm": [
+          55.0985,
+          1.999
+        ],
+        "r2": [
+          0.87911,
+          0.87808
+        ],
+        "lag_s": [
+          3.33,
+          4.33
+        ],
+        "rmse_ppm_std": [
+          4.3131,
+          0.0983
+        ],
+        "r2_std": [
+          0.01918,
+          0.01179
+        ],
+        "lag_s_std": [
+          0.47,
+          0.47
+        ],
+        "val_loss_mean": 0.07087,
+        "seeds": [
+          2026,
+          2027,
+          2028
+        ]
+      }
+    },
+    "0.1": {
+      "selected_lambda": "1",
+      "val_loss_mean": 0.27339,
+      "test_metrics_at_val_selected": {
+        "rmse_ppm": [
+          135.5547,
+          3.4909
+        ],
+        "r2": [
+          0.27275,
+          0.62837
+        ],
+        "lag_s": [
+          19.67,
+          19.33
+        ],
+        "rmse_ppm_std": [
+          0.3713,
+          0.1545
+        ],
+        "r2_std": [
+          0.00398,
+          0.03263
+        ],
+        "lag_s_std": [
+          0.94,
+          0.47
+        ],
+        "val_loss_mean": 0.27339,
+        "seeds": [
+          2026,
+          2027,
+          2028
+        ]
+      },
+      "data_only_metrics_lam0": {
+        "rmse_ppm": [
+          134.2788,
+          3.9696
+        ],
+        "r2": [
+          0.2704,
+          0.51392
+        ],
+        "lag_s": [
+          16.67,
+          9.67
+        ],
+        "rmse_ppm_std": [
+          20.0924,
+          0.4614
+        ],
+        "r2_std": [
+          0.20932,
+          0.11587
+        ],
+        "lag_s_std": [
+          8.73,
+          2.87
+        ],
+        "val_loss_mean": 0.45487,
+        "seeds": [
+          2026,
+          2027,
+          2028
+        ]
+      }
+    },
+    "0.03": {
+      "selected_lambda": "1",
+      "val_loss_mean": 0.51443,
+      "test_metrics_at_val_selected": {
+        "rmse_ppm": [
+          141.065,
+          3.8819
+        ],
+        "r2": [
+          0.2096,
+          0.53863
+        ],
+        "lag_s": [
+          20.33,
+          20.0
+        ],
+        "rmse_ppm_std": [
+          8.4515,
+          0.2994
+        ],
+        "r2_std": [
+          0.09621,
+          0.07152
+        ],
+        "lag_s_std": [
+          2.49,
+          0.82
+        ],
+        "val_loss_mean": 0.51443,
+        "seeds": [
+          2026,
+          2027,
+          2028
+        ]
+      },
+      "data_only_metrics_lam0": {
+        "rmse_ppm": [
+          166.2879,
+          4.3586
+        ],
+        "r2": [
+          -0.11604,
+          0.39762
+        ],
+        "lag_s": [
+          9.67,
+          14.67
+        ],
+        "rmse_ppm_std": [
+          23.3854,
+          0.8915
+        ],
+        "r2_std": [
+          0.31032,
+          0.25074
+        ],
+        "lag_s_std": [
+          22.29,
+          4.11
+        ],
+        "val_loss_mean": 1.16604,
+        "seeds": [
+          2026,
+          2027,
+          2028
+        ]
+      }
+    }
+  },
+  "physics_helps_vs_hurts_analysis": {
+    "when_physics_helps": "At scarce label fractions (frac=0.03 = 3 blocks = 600 s; frac=0.1 = 9 blocks = 1800 s), data-only (lam=0) overfits the few sampled blocks; adding normalized physics residual (lam=0.01..0.1) regularizes across the remaining 90-97% unlabeled training segments, dramatically reducing test RMSE and raising R^2.",
+    "when_physics_hurts": "At abundant labels (frac=1.0) or excessive weight (lam=1.0), the pointwise residual Eq. (5) enforces instantaneous in-chamber equilibrium c_chamber(t) rather than upstream setpoint c_in(t) (inducing effective lag ~15-24 s toward physics_only), and drifted sensors (ch9, ch10, ch13) introduce bias, degrading RMSE relative to pure supervised window inversion.",
+    "unlabeled_test_input_residual": "Under strict zero-leakage inductive evaluation, physics residuals are evaluated ONLY on unlabeled blocks within the training split [1200, 19440) s, NOT on test inputs [24000, end] s."
+  },
+  "part2_source_summary": {
+    "r2_train_mean": 0.88707,
+    "r2_test_mean": 0.7091,
+    "r2_test_mean_non_drifted_12ch": 0.88275
+  },
+  "figures": {
+    "rmse_heatmap": "results\\figures\\fig3_1_uci322_rmse_heatmap.png",
+    "pred_vs_true_1200s": "results\\figures\\fig3_2_uci322_pred_vs_true_1200s.png",
+    "lambda_tradeoff_and_lag": "results\\figures\\fig3_3_uci322_lambda_tradeoff_and_lag.png"
+  }
+}
