@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Raw datasets & large caches (UCI 322 is ~600 MB — DO NOT commit to GitHub!)
+data/
+*.zip
+*.tar.gz
+*.csv.gz
+*.dat
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+cache_322*
+
+# LaTeX build artifacts
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.log
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
