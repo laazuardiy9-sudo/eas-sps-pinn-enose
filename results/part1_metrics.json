@@ -1,0 +1,472 @@
+{
+  "primary_mixture": "ethylene_CO",
+  "data_quality": {
+    "ethylene_CO": {
+      "mixture": "ethylene_CO",
+      "n_raw_rows": 4208261,
+      "t_start_s": 0.0,
+      "t_end_s": 42087.55,
+      "n_duplicates_dt0": 122672,
+      "n_skipped_dt_0_02s": 122684,
+      "n_skipped_total_ge_0_015s": 122753,
+      "dt_max_s": 0.38,
+      "n_grid_100hz": 4208756,
+      "warmup_cutoff_s": 1200.0,
+      "warmup_samples_dropped_100hz": 120000,
+      "channels_with_nonpositive_in_warmup": [
+        "ch1",
+        "ch2",
+        "ch3",
+        "ch4",
+        "ch5",
+        "ch6",
+        "ch7",
+        "ch8"
+      ],
+      "channels_with_nonpositive_post_warmup_pct": {
+        "ch2": 20.331445981525672
+      },
+      "ch2_summary": {
+        "pct_le_zero_all": 19.826,
+        "pct_le_zero_post_warmup": 20.331,
+        "min": -36.49,
+        "max": 28116.51,
+        "excluded_as_faulty": true
+      },
+      "min_valid_conductance_post_warmup": 208.86,
+      "n_setpoint_transitions_raw": 372
+    },
+    "ethylene_methane": {
+      "mixture": "ethylene_methane",
+      "n_raw_rows": 4178504,
+      "t_start_s": 0.0,
+      "t_end_s": 41790.19,
+      "n_duplicates_dt0": 104950,
+      "n_skipped_dt_0_02s": 104928,
+      "n_skipped_total_ge_0_015s": 104999,
+      "dt_max_s": 0.27,
+      "n_grid_100hz": 4179020,
+      "warmup_cutoff_s": 1200.0,
+      "warmup_samples_dropped_100hz": 120000,
+      "channels_with_nonpositive_in_warmup": [
+        "ch1",
+        "ch3",
+        "ch4",
+        "ch5",
+        "ch6",
+        "ch7",
+        "ch8"
+      ],
+      "channels_with_nonpositive_post_warmup_pct": {},
+      "ch2_summary": {
+        "pct_le_zero_all": 0.0,
+        "pct_le_zero_post_warmup": 0.0,
+        "min": 1568.88,
+        "max": 9825.75,
+        "excluded_as_faulty": false
+      },
+      "min_valid_conductance_post_warmup": 423.98,
+      "n_setpoint_transitions_raw": 351
+    }
+  },
+  "n_duplicates_100hz": 122672,
+  "n_skipped_100hz": 122753,
+  "n_skipped_dt_0_02s": 122684,
+  "psd_99pct_bw": {
+    "ch1": {
+      "bw_95pct_hz": 0.04883,
+      "bw_99pct_hz": 0.07324,
+      "interference_peak_hz": 39.9902,
+      "interference_psd": 2.515231968949279,
+      "chemical_band_peak_psd": 360167.15076318744,
+      "aliased_freq_if_direct_1hz_hz": 0.0098,
+      "aliased_freq_if_10hz_hz": 0.0098
+    },
+    "ch3": {
+      "bw_95pct_hz": 0.04883,
+      "bw_99pct_hz": 0.07324,
+      "interference_peak_hz": 39.9902,
+      "interference_psd": 12.179617946100315,
+      "chemical_band_peak_psd": 2323273.7002557185,
+      "aliased_freq_if_direct_1hz_hz": 0.0098,
+      "aliased_freq_if_10hz_hz": 0.0098
+    },
+    "ch4": {
+      "bw_95pct_hz": 0.04883,
+      "bw_99pct_hz": 0.07324,
+      "interference_peak_hz": 39.9902,
+      "interference_psd": 15.362874865461542,
+      "chemical_band_peak_psd": 2821707.298054152,
+      "aliased_freq_if_direct_1hz_hz": 0.0098,
+      "aliased_freq_if_10hz_hz": 0.0098
+    },
+    "ch5": {
+      "bw_95pct_hz": 0.04883,
+      "bw_99pct_hz": 0.09766,
+      "interference_peak_hz": 39.9902,
+      "interference_psd": 9.925425047005788,
+      "chemical_band_peak_psd": 354988.6072743269,
+      "aliased_freq_if_direct_1hz_hz": 0.0098,
+      "aliased_freq_if_10hz_hz": 0.0098
+    },
+    "ch9": {
+      "bw_95pct_hz": 36.47461,
+      "bw_99pct_hz": 47.31445,
+      "interference_peak_hz": 41.1377,
+      "interference_psd": 1.239345236193529,
+      "chemical_band_peak_psd": 8008.894834028517,
+      "aliased_freq_if_direct_1hz_hz": 0.1377,
+      "aliased_freq_if_10hz_hz": 1.1377
+    },
+    "ch13": {
+      "bw_95pct_hz": 7.86133,
+      "bw_99pct_hz": 41.65039,
+      "interference_peak_hz": 36.5479,
+      "interference_psd": 1.8606434850947864,
+      "chemical_band_peak_psd": 34948.8333630385,
+      "aliased_freq_if_direct_1hz_hz": 0.4521,
+      "aliased_freq_if_10hz_hz": 3.4521
+    }
+  },
+  "psd_ethylene_methane": {
+    "ch1": {
+      "bw_95pct_hz": 17.0166,
+      "bw_99pct_hz": 43.38379,
+      "interference_peak_hz": 39.9902,
+      "interference_psd": 2.2608351671876363,
+      "chemical_band_peak_psd": 12356.89252098364,
+      "aliased_freq_if_direct_1hz_hz": 0.0098,
+      "aliased_freq_if_10hz_hz": 0.0098
+    },
+    "ch2": {
+      "bw_95pct_hz": 47.41211,
+      "bw_99pct_hz": 49.46289,
+      "interference_peak_hz": 39.9902,
+      "interference_psd": 4.141557798023984,
+      "chemical_band_peak_psd": 5.46704592248748,
+      "aliased_freq_if_direct_1hz_hz": 0.0098,
+      "aliased_freq_if_10hz_hz": 0.0098
+    },
+    "ch3": {
+      "bw_95pct_hz": 0.04883,
+      "bw_99pct_hz": 0.04883,
+      "interference_peak_hz": 39.9902,
+      "interference_psd": 6.250285242618611,
+      "chemical_band_peak_psd": 1121247.9668730276,
+      "aliased_freq_if_direct_1hz_hz": 0.0098,
+      "aliased_freq_if_10hz_hz": 0.0098
+    },
+    "ch4": {
+      "bw_95pct_hz": 0.04883,
+      "bw_99pct_hz": 0.04883,
+      "interference_peak_hz": 39.9902,
+      "interference_psd": 8.052277751811985,
+      "chemical_band_peak_psd": 1368242.581431695,
+      "aliased_freq_if_direct_1hz_hz": 0.0098,
+      "aliased_freq_if_10hz_hz": 0.0098
+    }
+  },
+  "max_welch_err_vs_scipy": 4.6566128730773926e-09,
+  "aliasing_analysis": "Chemical sensor dynamics occupy < 0.1 Hz (99% power BW ~0.05-0.07 Hz on responsive MOX channels), whereas a sharp ~39.99 Hz interference line plus broadband sensor noise above 0.5 Hz are present at 100 Hz. Direct downsampling to 1 Hz (Nyquist = 0.5 Hz) without anti-aliasing folds 39.99 Hz to |39.99 - 40*1| = 0.01 Hz (and folds wideband noise 0.5..50 Hz directly onto [0, 0.5] Hz), corrupting baseline/dy/dt estimation.",
+  "fir_decimation": {
+    "design": {
+      "numtaps": 61,
+      "window": "hamming",
+      "cutoff_ratio": 0.8,
+      "stage1_fs_in_hz": 100.0,
+      "stage1_fs_out_hz": 10.0,
+      "stage1_fc_hz": 4.0,
+      "stage1_new_nyquist_hz": 5.0,
+      "stage2_fs_in_hz": 10.0,
+      "stage2_fs_out_hz": 1.0,
+      "stage2_fc_hz": 0.4,
+      "stage2_new_nyquist_hz": 0.5
+    },
+    "stopband_attenuation_db": {
+      "stage1_ge_5hz_single_pass_db": 13.87,
+      "stage1_ge_5hz_zero_phase_filtfilt_db": 27.73,
+      "stage1_at_40hz_single_pass_db": 61.65,
+      "stage1_at_40hz_zero_phase_filtfilt_db": 123.29,
+      "stage2_ge_0_5hz_single_pass_db": 13.87,
+      "stage2_ge_0_5hz_zero_phase_filtfilt_db": 27.73
+    },
+    "verification_vs_scipy": {
+      "fir_design_max_err": 2.7755575615628914e-17,
+      "freqz_max_err": 3.4439569629292395e-15,
+      "decimate_2stage_vs_scipy_firwin_filtfilt_max_err": 3.637978807091713e-12,
+      "decimate_2stage_vs_scipy_decimate_default_max_err": 9.18428650630517,
+      "decimate_2stage_matched_31tap_vs_scipy_decimate_max_err": 10.80053370589303
+    }
+  },
+  "decimate_max_diff_vs_scipy": 3.637978807091713e-12,
+  "decimate_max_diff_vs_scipy_default": 9.18428650630517,
+  "cache_1hz_shapes": {
+    "ethylene_CO": [
+      42088,
+      16
+    ],
+    "ethylene_methane": [
+      41791,
+      16
+    ]
+  },
+  "savgol_vs_finite_diff": {
+    "finite_diff_forward": {
+      "ch1_overall_std": 0.005825,
+      "ch1_steady_noise_std": 0.002307,
+      "ch1_peak_abs": 0.07558,
+      "mean_steady_noise_std_all_valid_ch": 0.001394
+    },
+    "finite_diff_central": {
+      "ch1_overall_std": 0.005802,
+      "ch1_steady_noise_std": 0.002212,
+      "ch1_peak_abs": 0.06816,
+      "mean_steady_noise_std_all_valid_ch": 0.00133
+    },
+    "savgol_w9_p2": {
+      "ch1_overall_std": 0.00568,
+      "ch1_steady_noise_std": 0.002095,
+      "ch1_peak_abs": 0.04466,
+      "mean_steady_noise_std_all_valid_ch": 0.001254
+    },
+    "savgol_w21_p2": {
+      "ch1_overall_std": 0.005449,
+      "ch1_steady_noise_std": 0.002025,
+      "ch1_peak_abs": 0.02551,
+      "mean_steady_noise_std_all_valid_ch": 0.001237
+    },
+    "max_savgol_err_vs_scipy": 7.389922007661198e-16,
+    "steady_samples_count": 13518
+  },
+  "step_response_and_lag": {
+    "mixture": "ethylene_CO",
+    "n_setpoint_changes_post_warmup": 378,
+    "n_isolated_transitions_ge75s": 289,
+    "tau_c_theoretical_s": 12.0,
+    "lag_comparison_vs_tau_c": "Theoretical mixing chamber time constant tau_c = V/Q = 12 s represents the ideal CSTR lag. Measured cross-correlation lags of dy/dt vs dc_in/dt (17-31 s) and step-fit onset delays td (15-31 s) exceed tau_c = 12 s because the physical plant cascades transport dead time (~10-12 s through manifold tubing) with the chamber mixing lag (tau_c = 12 s), while level xcorr(y, c_in) (23-49 s) additionally includes the sensor rise centroid (~tau_i).",
+    "per_sensor": [
+      {
+        "channel": "ch1",
+        "n_rising": 127,
+        "n_falling": 129,
+        "tau_up_median_s": 25.25,
+        "tau_down_median_s": 28.96,
+        "delay_step_fit_median_s": 31.0,
+        "step_fit_r2_median": 0.9856,
+        "dominant_gas": "gas1",
+        "xcorr_lag_level_s": 47.0,
+        "xcorr_peak_level_r": 0.8651,
+        "xcorr_lag_deriv_s": 25.0,
+        "xcorr_peak_deriv_r": 0.1411
+      },
+      {
+        "channel": "ch3",
+        "n_rising": 116,
+        "n_falling": 122,
+        "tau_up_median_s": 12.72,
+        "tau_down_median_s": 27.04,
+        "delay_step_fit_median_s": 19.0,
+        "step_fit_r2_median": 0.9952,
+        "dominant_gas": "ethylene",
+        "xcorr_lag_level_s": 39.0,
+        "xcorr_peak_level_r": 0.7793,
+        "xcorr_lag_deriv_s": 31.0,
+        "xcorr_peak_deriv_r": 0.1428
+      },
+      {
+        "channel": "ch4",
+        "n_rising": 120,
+        "n_falling": 127,
+        "tau_up_median_s": 12.72,
+        "tau_down_median_s": 27.04,
+        "delay_step_fit_median_s": 20.0,
+        "step_fit_r2_median": 0.9948,
+        "dominant_gas": "ethylene",
+        "xcorr_lag_level_s": 39.0,
+        "xcorr_peak_level_r": 0.77,
+        "xcorr_lag_deriv_s": 31.0,
+        "xcorr_peak_deriv_r": 0.1412
+      },
+      {
+        "channel": "ch5",
+        "n_rising": 127,
+        "n_falling": 137,
+        "tau_up_median_s": 9.67,
+        "tau_down_median_s": 23.58,
+        "delay_step_fit_median_s": 16.0,
+        "step_fit_r2_median": 0.9973,
+        "dominant_gas": "ethylene",
+        "xcorr_lag_level_s": 34.0,
+        "xcorr_peak_level_r": 0.618,
+        "xcorr_lag_deriv_s": 27.0,
+        "xcorr_peak_deriv_r": 0.1308
+      },
+      {
+        "channel": "ch6",
+        "n_rising": 123,
+        "n_falling": 137,
+        "tau_up_median_s": 8.43,
+        "tau_down_median_s": 20.56,
+        "delay_step_fit_median_s": 15.5,
+        "step_fit_r2_median": 0.9976,
+        "dominant_gas": "gas1",
+        "xcorr_lag_level_s": 21.0,
+        "xcorr_peak_level_r": 0.7039,
+        "xcorr_lag_deriv_s": 17.0,
+        "xcorr_peak_deriv_r": 0.1988
+      },
+      {
+        "channel": "ch7",
+        "n_rising": 115,
+        "n_falling": 124,
+        "tau_up_median_s": 9.03,
+        "tau_down_median_s": 25.25,
+        "delay_step_fit_median_s": 17.0,
+        "step_fit_r2_median": 0.9965,
+        "dominant_gas": "ethylene",
+        "xcorr_lag_level_s": 34.0,
+        "xcorr_peak_level_r": 0.7874,
+        "xcorr_lag_deriv_s": 28.0,
+        "xcorr_peak_deriv_r": 0.1526
+      },
+      {
+        "channel": "ch8",
+        "n_rising": 116,
+        "n_falling": 125,
+        "tau_up_median_s": 9.67,
+        "tau_down_median_s": 25.25,
+        "delay_step_fit_median_s": 17.0,
+        "step_fit_r2_median": 0.9968,
+        "dominant_gas": "ethylene",
+        "xcorr_lag_level_s": 34.0,
+        "xcorr_peak_level_r": 0.7895,
+        "xcorr_lag_deriv_s": 27.0,
+        "xcorr_peak_deriv_r": 0.1538
+      },
+      {
+        "channel": "ch9",
+        "n_rising": 127,
+        "n_falling": 126,
+        "tau_up_median_s": 28.96,
+        "tau_down_median_s": 28.96,
+        "delay_step_fit_median_s": 27.0,
+        "step_fit_r2_median": 0.9877,
+        "dominant_gas": "gas1",
+        "xcorr_lag_level_s": 49.0,
+        "xcorr_peak_level_r": 0.4783,
+        "xcorr_lag_deriv_s": 25.0,
+        "xcorr_peak_deriv_r": 0.1506
+      },
+      {
+        "channel": "ch10",
+        "n_rising": 123,
+        "n_falling": 126,
+        "tau_up_median_s": 28.96,
+        "tau_down_median_s": 31.01,
+        "delay_step_fit_median_s": 28.0,
+        "step_fit_r2_median": 0.987,
+        "dominant_gas": "gas1",
+        "xcorr_lag_level_s": 50.0,
+        "xcorr_peak_level_r": 0.5633,
+        "xcorr_lag_deriv_s": 27.0,
+        "xcorr_peak_deriv_r": 0.1455
+      },
+      {
+        "channel": "ch11",
+        "n_rising": 117,
+        "n_falling": 120,
+        "tau_up_median_s": 14.59,
+        "tau_down_median_s": 27.04,
+        "delay_step_fit_median_s": 20.0,
+        "step_fit_r2_median": 0.9945,
+        "dominant_gas": "ethylene",
+        "xcorr_lag_level_s": 40.0,
+        "xcorr_peak_level_r": 0.7807,
+        "xcorr_lag_deriv_s": 32.0,
+        "xcorr_peak_deriv_r": 0.1407
+      },
+      {
+        "channel": "ch12",
+        "n_rising": 118,
+        "n_falling": 130,
+        "tau_up_median_s": 14.11,
+        "tau_down_median_s": 27.04,
+        "delay_step_fit_median_s": 19.0,
+        "step_fit_r2_median": 0.9953,
+        "dominant_gas": "ethylene",
+        "xcorr_lag_level_s": 38.0,
+        "xcorr_peak_level_r": 0.7622,
+        "xcorr_lag_deriv_s": 30.0,
+        "xcorr_peak_deriv_r": 0.1397
+      },
+      {
+        "channel": "ch13",
+        "n_rising": 117,
+        "n_falling": 131,
+        "tau_up_median_s": 11.09,
+        "tau_down_median_s": 25.25,
+        "delay_step_fit_median_s": 16.0,
+        "step_fit_r2_median": 0.9968,
+        "dominant_gas": "gas1",
+        "xcorr_lag_level_s": 23.0,
+        "xcorr_peak_level_r": 0.6554,
+        "xcorr_lag_deriv_s": 17.0,
+        "xcorr_peak_deriv_r": 0.1933
+      },
+      {
+        "channel": "ch14",
+        "n_rising": 120,
+        "n_falling": 132,
+        "tau_up_median_s": 11.49,
+        "tau_down_median_s": 25.25,
+        "delay_step_fit_median_s": 16.0,
+        "step_fit_r2_median": 0.9965,
+        "dominant_gas": "gas1",
+        "xcorr_lag_level_s": 23.0,
+        "xcorr_peak_level_r": 0.6397,
+        "xcorr_lag_deriv_s": 17.0,
+        "xcorr_peak_deriv_r": 0.1841
+      },
+      {
+        "channel": "ch15",
+        "n_rising": 119,
+        "n_falling": 122,
+        "tau_up_median_s": 11.88,
+        "tau_down_median_s": 25.25,
+        "delay_step_fit_median_s": 17.0,
+        "step_fit_r2_median": 0.9969,
+        "dominant_gas": "ethylene",
+        "xcorr_lag_level_s": 35.0,
+        "xcorr_peak_level_r": 0.816,
+        "xcorr_lag_deriv_s": 27.0,
+        "xcorr_peak_deriv_r": 0.1533
+      },
+      {
+        "channel": "ch16",
+        "n_rising": 130,
+        "n_falling": 137,
+        "tau_up_median_s": 10.36,
+        "tau_down_median_s": 25.25,
+        "delay_step_fit_median_s": 17.0,
+        "step_fit_r2_median": 0.9964,
+        "dominant_gas": "ethylene",
+        "xcorr_lag_level_s": 34.0,
+        "xcorr_peak_level_r": 0.7466,
+        "xcorr_lag_deriv_s": 27.0,
+        "xcorr_peak_deriv_r": 0.1437
+      }
+    ]
+  },
+  "step_response_ethylene_methane_summary": {
+    "n_setpoint_changes_post_warmup": 341,
+    "n_isolated_transitions_ge75s": 283,
+    "median_tau_up_s": 10.36,
+    "median_tau_down_s": 25.25,
+    "median_delay_step_s": 18.0
+  },
+  "figures": {
+    "psd_and_fir": "results\\figures\\fig1_1_uci322_psd_and_fir_decimation.png",
+    "savgol_vs_fd": "results\\figures\\fig1_2_uci322_savgol_vs_fd.png",
+    "step_and_lag": "results\\figures\\fig1_3_uci322_step_response_and_lag.png"
+  }
+}

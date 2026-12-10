@@ -195,6 +195,25 @@ def xcorr(
     xa = _as_1d_float(x, "x")
     ya = _as_1d_float(y, "y")
     nx, ny = xa.size, ya.size
+
+    if maxlags is not None and int(maxlags) < min(nx, ny) // 4:
+        ml = int(maxlags)
+        lags = np.arange(-ml, ml + 1, dtype=np.int64)
+        corr = np.empty(lags.size, dtype=np.float64)
+        for idx_l, lag in enumerate(lags):
+            if lag >= 0:
+                k = min(nx - lag, ny)
+                corr[idx_l] = float(np.dot(xa[lag : lag + k], ya[:k])) if k > 0 else 0.0
+            else:
+                off = -lag
+                k = min(nx, ny - off)
+                corr[idx_l] = float(np.dot(xa[:k], ya[off : off + k])) if k > 0 else 0.0
+        if normalized:
+            denom = math.sqrt(float(np.sum(xa * xa)) * float(np.sum(ya * ya)))
+            if denom > 1e-18:
+                corr = corr / denom
+        return lags, corr
+
     full_corr = convolve(xa, ya[::-1], mode="full")
     lags = np.arange(-(ny - 1), nx, dtype=np.int64)
 
@@ -689,6 +708,25 @@ def lfilter(
         y[:] = bp[0] * xa
         if zi is not None:
             return y, np.zeros(0, dtype=np.float64)
+        return y
+
+    if not np.any(ap[1:]):
+        n = xa.size
+        y_full = np.zeros(n + n_ord - 1, dtype=np.float64)
+        for k in range(n_ord):
+            if bp[k] != 0.0:
+                y_full[k : k + n] += bp[k] * xa
+        y[:] = y_full[:n]
+        if zi is not None:
+            zia = np.asarray(zi, dtype=np.float64)
+            if zia.size != n_ord - 1:
+                raise ValueError(f"zi length must be {n_ord - 1}, got {zia.size}.")
+            k_init = min(n, n_ord - 1)
+            y[:k_init] += zia[:k_init]
+            zf = y_full[n : n + n_ord - 1].copy()
+            if n < n_ord - 1:
+                zf[: (n_ord - 1) - n] += zia[n:]
+            return y, zf
         return y
 
     z = np.zeros(n_ord - 1, dtype=np.float64)
