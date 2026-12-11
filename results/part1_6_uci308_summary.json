@@ -1,0 +1,138 @@
+{
+  "sample_index": 2,
+  "sample_label": "eth-1",
+  "exp_id": 102,
+  "fs_hz": 25.0,
+  "window": "hann",
+  "n_fft_samples": 3250,
+  "df_hz": 0.007692307692307693,
+  "fb_est_hz": 0.07692307692307693,
+  "harmonics_hz": [
+    0.07692,
+    0.14615,
+    0.22308
+  ],
+  "max_butter_filtfilt_err_vs_scipy": {
+    "lowpass_0.01Hz": 3.569738016295787e-08,
+    "highpass_0.07Hz": 8.223179949473636e-12
+  },
+  "cycle_reconstruction_mean_corr": {
+    "Alf_corr_16sensors": 0.99708,
+    "Ahf_corr_16sensors": 0.92883
+  },
+  "sensor_13cycle_comparison": [
+    {
+      "sensor": "S1",
+      "alf_corr": 0.99744,
+      "alf_mae": 0.01429,
+      "ahf_corr": 0.99452,
+      "ahf_mae": 0.00101
+    },
+    {
+      "sensor": "S2",
+      "alf_corr": 0.99725,
+      "alf_mae": 0.0165,
+      "ahf_corr": 0.93057,
+      "ahf_mae": 0.00212
+    },
+    {
+      "sensor": "S3",
+      "alf_corr": 0.99554,
+      "alf_mae": 0.03533,
+      "ahf_corr": 0.96885,
+      "ahf_mae": 0.00231
+    },
+    {
+      "sensor": "S4",
+      "alf_corr": 0.99593,
+      "alf_mae": 0.06689,
+      "ahf_corr": 0.9694,
+      "ahf_mae": 0.00347
+    },
+    {
+      "sensor": "S5",
+      "alf_corr": 0.99675,
+      "alf_mae": 0.01846,
+      "ahf_corr": 0.98703,
+      "ahf_mae": 0.00141
+    },
+    {
+      "sensor": "S6",
+      "alf_corr": 0.99802,
+      "alf_mae": 0.0079,
+      "ahf_corr": 0.91679,
+      "ahf_mae": 0.00254
+    },
+    {
+      "sensor": "S7",
+      "alf_corr": 0.99734,
+      "alf_mae": 0.01722,
+      "ahf_corr": 0.97573,
+      "ahf_mae": 0.00482
+    },
+    {
+      "sensor": "S8",
+      "alf_corr": 0.99678,
+      "alf_mae": 0.05126,
+      "ahf_corr": 0.96699,
+      "ahf_mae": 0.00756
+    },
+    {
+      "sensor": "S9",
+      "alf_corr": 0.99745,
+      "alf_mae": 0.03475,
+      "ahf_corr": 0.5266,
+      "ahf_mae": 0.0036
+    },
+    {
+      "sensor": "S10",
+      "alf_corr": 0.99792,
+      "alf_mae": 0.05354,
+      "ahf_corr": 0.90835,
+      "ahf_mae": 0.00545
+    },
+    {
+      "sensor": "S11",
+      "alf_corr": 0.99587,
+      "alf_mae": 0.06133,
+      "ahf_corr": 0.96626,
+      "ahf_mae": 0.00507
+    },
+    {
+      "sensor": "S12",
+      "alf_corr": 0.99789,
+      "alf_mae": 0.05708,
+      "ahf_corr": 0.92848,
+      "ahf_mae": 0.01094
+    },
+    {
+      "sensor": "S13",
+      "alf_corr": 0.99749,
+      "alf_mae": 0.0355,
+      "ahf_corr": 0.96451,
+      "ahf_mae": 0.00129
+    },
+    {
+      "sensor": "S14",
+      "alf_corr": 0.99784,
+      "alf_mae": 0.04523,
+      "ahf_corr": 0.9307,
+      "ahf_mae": 0.00619
+    },
+    {
+      "sensor": "S15",
+      "alf_corr": 0.99734,
+      "alf_mae": 0.0519,
+      "ahf_corr": 0.96119,
+      "ahf_mae": 0.00768
+    },
+    {
+      "sensor": "S16",
+      "alf_corr": 0.99638,
+      "alf_mae": 0.0612,
+      "ahf_corr": 0.96526,
+      "ahf_mae": 0.00117
+    }
+  ],
+  "figure_path": "results\\figures\\fig1_6_uci308_spectrum_and_cycles.png"
+}
