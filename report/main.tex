@@ -1,9 +1,9 @@
 % !TEX program = pdflatex
-% Kerangka Laporan EAS Sistem Pengolahan Sinyal (SPS) — Format IEEE 2 Kolom (Maks. 12 Halaman di luar Lampiran)
+% Laporan EAS Sistem Pengolahan Sinyal (SPS) -- Format IEEE 2 Kolom (Maks. 12 Halaman di luar Lampiran)
 % Menggabungkan hasil 3 anggota:
 %   - Anggota 1 (UCI 308): Bagian 1.6, Bagian 4 (P3 PINN Autograd), DSP Inti (enose_sps/)
-%   - Anggota 2 (UCI 270): Bagian Bonus (B.1–B.3 Drift 36 Bulan) + Verifikasi Metadata
-%   - Anggota 3 (UCI 322): Bagian 1.1–1.5, Bagian 2 (P1), Bagian 3 (P2)
+%   - Anggota 2 (UCI 270): Bagian Bonus (B.1-B.3 Drift 36 Bulan) + Verifikasi Metadata
+%   - Anggota 3 (UCI 322): Bagian 1.1-1.5, Bagian 2 (P1), Bagian 3 (P2)
 
 \documentclass[conference]{IEEEtran}
 \usepackage[utf8]{inputenc}
@@ -23,16 +23,16 @@
 \title{Physics-Informed Neural Network (PINN) dan Pengolahan Sinyal Digital untuk Identifikasi Dinamika, Estimasi Konsentrasi, dan Kompensasi Drift pada Larik Sensor Gas MOX}
 
 \author{
-\IEEEauthorblockN{Anggota 1 (UCI 308)\IEEEauthorrefmark{1}, Anggota 2 (UCI 270)\IEEEauthorrefmark{2}, Anggota 3 (UCI 322)\IEEEauthorrefmark{3}}
+\IEEEauthorblockN{Laazuardiy (2042251073)\IEEEauthorrefmark{1}, Oktorio Pancadarma\IEEEauthorrefmark{2}, Pandu Arviansyah (2042251002)\IEEEauthorrefmark{3}}
 \IEEEauthorblockA{Departemen Teknik Instrumentasi, Fakultas Vokasi, Institut Teknologi Sepuluh Nopember (ITS)\\
 Surabaya, Indonesia\\
-Email: \IEEEauthorrefmark{1}laazuardiy9@..., \IEEEauthorrefmark{2}..., \IEEEauthorrefmark{3}...}
+Email: \IEEEauthorrefmark{1}2042251073@student.its.ac.id, \IEEEauthorrefmark{2}oktorio.p2@gmail.com, \IEEEauthorrefmark{3}2042251002@student.its.ac.id}
 }
 
 \maketitle
 
 \begin{abstract}
-Laporan ini menyajikan implementasi sistem pengolahan sinyal digital mandiri (\texttt{enose\_sps}) dan pemodelan \emph{Physics-Informed Neural Network} (PINN) pada tiga dataset larik sensor gas oksida logam (MOX) publik UCI: modulasi aliran (UCI~308), campuran gas dinamis (UCI~322), dan drift sensor 36 bulan (UCI~270). [Lengkapi ringkasan metrik inti Bagian 1--4 dari anggota UCI~308 dan UCI~322.] Pada studi kasus drift 36 bulan (UCI~270, 13.910 sampel), verifikasi metadata membuktikan pemetaan kelas 1--6 (etanol, etilena, amonia, asetaldehida, aseton, toluena) terhadap rentang konsentrasi nyatanya. Analisis filter EMA menunjukkan konstanta waktu $\tau(\alpha=0{,}001)=999{,}5$ sampel ($9{,}995\text{ s}$ pada $100\text{ Hz}$) menghasilkan korelasi tertinggi terhadap respons tunak $\Delta R$ ($|r|=0{,}933$). Decoder fisika $\ln(\Delta R_s)=\alpha_s+\delta_s(b)+\beta_s\ln(\hat{c})$ yang dilatih berlabel hanya pada batch~1--2 menurunkan \emph{relative RMSE} agregat batch~3--10 dari $6{,}984$ (Ridge) dan $5{,}771$ (MLP data-saja) menjadi $0{,}783$, meskipun tetap ditemukan pemburukan lokal pada batch~5 ($0{,}382$ vs $0{,}237$) akibat kolinearitas vektor sensitivitas $\beta_g$ terhadap PC1 ($\cos\theta \in [0{,}955, 0{,}997]$).
+Laporan ini menyajikan implementasi pustaka pengolahan sinyal digital mandiri (\texttt{enose\_sps}) dan pemodelan \emph{Physics-Informed Neural Network} (PINN) pada tiga dataset larik sensor gas oksida logam (MOX) publik UCI: campuran gas dinamis (UCI~322), modulasi aliran (UCI~308), dan drift sensor 36 bulan (UCI~270). Verifikasi seluruh 38 fungsi \texttt{enose\_sps.dsp} terhadap \texttt{scipy.signal} dan \texttt{numpy.fft} mencatat galat absolut maksimum $\le 1{,}90 \times 10^{-4}$ (dan $\le 6{,}66 \times 10^{-16}$ untuk konvolusi, Savitzky-Golay, Welch, serta desain FIR). Pada UCI~322, audit data mengeksklusi kanal~2 rusak (\texttt{ethylene\_CO}, $\le 0$ pada $19{,}83\%$ sampel), membuang pemanasan $t < 1200\text{ s}$, serta meredam garis interferensi $39{,}99\text{ Hz}$ sebesar $123{,}29\text{ dB}$ lewat desimasi FIR dua tahap $100 \to 10 \to 1\text{ Hz}$. Identifikasi sistem ODE (P1) di rentang latih $[1200, 24000)\text{ s}$ menghasilkan rerata $R^2$ uji $0{,}8828$ pada 12 kanal non-drift (maks. $0{,}9600$ pada \texttt{ch1}) serta membuktikan peran dinamika asimetris dan ruang pencampuran ($\tau_c = 12\text{ s}$). Pada masalah invers (P2) dengan blok berlabel $200\text{ s}$ dan pembagian anti-leakage 80/20, regularisasi residu fisika pada fraksi label $3\%$ menekan RMSE uji CO dari $166{,}29 \pm 23{,}39\text{ ppm}$ ($\lambda=0$) menjadi $141{,}07 \pm 8{,}45\text{ ppm}$ ($\lambda=1$; $R^2$ naik dari $-0{,}116$ ke $+0{,}210$). Pada UCI~308, analisis spektral Hann mendeteksi frekuensi napas $f_b = 0{,}07692\text{ Hz}$ ($r=0{,}9971$ untuk $A_{\mathrm{lf}}$), dan PINN waktu-kontinu \texttt{FourierNet} + \texttt{torch.autograd} mencapai rerata $R^2 \in [0{,}9960; 0{,}9974]$ di 3 kelas gas dengan stabilitas $\tau_i$ median $\mathrm{CV}=0{,}1077$. Pada studi kasus drift 36 bulan (UCI~270, 13.910 sampel), analisis filter EMA ($\tau(\alpha=0{,}001)=999{,}5$ sampel, $|r|=0{,}933$) dan decoder fisika berlabel hanya batch~1--2 menurunkan \emph{relative RMSE} agregat batch~3--10 dari $6{,}984$ (Ridge) dan $5{,}771$ (MLP) menjadi $0{,}783$.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -40,58 +40,343 @@ Larik sensor MOX, PINN, pengolahan sinyal digital, identifikasi sistem, kompensa
 \end{IEEEkeywords}
 
 % =============================================================================
-% SECTION I — PENDAHULUAN & PEMBAGIAN DATASET (~0.75 halaman)
+% SECTION I — PENDAHULUAN & PEMBAGIAN DATASET
 % =============================================================================
 \section{Pendahuluan}
-% TODO (Koordinator / Semua Anggota):
-% - Konteks larik sensor MOX (e-nose): dinamika orde-1 asimetris, ruang pencampuran, dan drift jangka panjang.
-% - Ringkasan 3 dataset UCI (308, 322, 270) dan kontribusi masing-masing anggota.
-% - Penegasan prinsip zero test-leakage dan implementasi DSP mandiri (tanpa SciPy pada pipeline inti).
+Larik sensor gas berbasis semikonduktor oksida logam (\emph{metal-oxide}, MOX) banyak dimanfaatkan pada sistem hidung elektronik (\emph{e-nose}) karena sensitivitas tinggi dan biaya rendah. Namun, respons konduktansi sensor MOX menghadapi tiga tantangan fisis utama: (1)~dinamika orde-1 nonlinier yang asimetris antara fasa adsorpsi ($\tau_+$) dan desorpsi ($\tau_-$), (2)~tunda transpor dan pencampuran fluida pada ruang sensor ($\tau_c = V/Q$), serta (3)~pergeseran garis dasar (\emph{drift}) jangka panjang yang mengacaukan model regresi murni berbasis data.
+
+Pendekatan \emph{Physics-Informed Neural Network} (PINN) memadukan kapasitas aproksimasi jaringan saraf tiruan dengan persamaan diferensial fisis sensor untuk meningkatkan efisiensi label, keterjelasan parameter fisis, dan ketahanan ekstrapolasi. Proyek ini mengintegrasikan tiga dataset publik UCI:
+\begin{enumerate}
+  \item \textbf{UCI~322 (Dynamic Gas Mixtures)}~\cite{fonollosa2015}: 2 rekaman campuran biner (\texttt{ethylene\_CO} dan \texttt{ethylene\_methane}) berdurasi $\sim 11{,}6\text{ jam}$ pada $100\text{ Hz}$ dengan 16 kanal sensor (Bagian 1.1--1.5, Bagian 2/P1, Bagian 3/P2 oleh Pandu).
+  \item \textbf{UCI~308 (Flow Modulation)}~\cite{burgues2018}: 58 pengukuran $\times$ 16 sensor $\times$ 7500 sampel pada $25\text{ Hz}$ dengan modulasi aliran pernapasan (Bagian 1.6, Bagian 4/P3, dan pustaka DSP inti oleh Laazuardiy).
+  \item \textbf{UCI~270 (Gas Sensor Array Drift, 36 Bulan)}~\cite{vergara2012}: 13.910 sampel berdimensi 128 fitur dalam 10 batch kronologis (Bagian Bonus B.1--B.3 oleh Oktorio).
+\end{enumerate}
+
+Dua aturan metodologis diterapkan secara ketat: (1)~seluruh algoritma Materi 1--3 diimplementasikan mandiri berbasis pure-NumPy di \texttt{enose\_sps/dsp.py} (SciPy hanya untuk verifikasi galat), dan (2)~\emph{zero test-leakage}: data uji UCI~322 ($t \ge 24000\text{ s}$) serta label batch~3--10 UCI~270 tidak pernah dipakai untuk pelatihan, normalisasi, \emph{early stopping}, maupun pemilihan hiperparameter.
 
 % =============================================================================
-% SECTION II — PENGOLAHAN SINYAL DIGITAL MANDIRI & PRA-PEMROSESAN (~2.0 halaman)
+% SECTION II — PENGOLAHAN SINYAL DIGITAL MANDIRI & PRA-PEMROSESAN
 % =============================================================================
 \section{Pengolahan Sinyal Digital Mandiri dan Pra-pemrosesan}
 
 \subsection{Verifikasi Modul \texttt{enose\_sps.dsp} terhadap SciPy}
-% TODO (Anggota UCI 308): Tabel galat maksimum (konvolusi, Savitzky-Golay, xcorr, Welch/periodogram, FIR, Butterworth, filtfilt).
+Seluruh algoritma Materi 1--3 (konvolusi, polinomial Savitzky-Golay, korelasi silang, DFT/FFT radix-2 + Bluestein, Goertzel, jendela spektral, periodogram/Welch, desain FIR metode jendela, filter IIR Butterworth transformasi bilinear + \emph{prewarping}, \texttt{lfilter\_zi}, \texttt{filtfilt} Gustafsson, \texttt{freqz}, desimasi FIR dua tahap, serta median/Hampel) ditulis mandiri tanpa mengimpor SciPy. Hasil pengujian pada \texttt{tests/test\_dsp\_vs\_scipy.py} (Tabel~\ref{tab:dsp_verify}) memastikan seluruh 38 kasus uji lolos dengan galat mendekati presisi mesin \texttt{float64}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Ringkasan Verifikasi 38 Uji \texttt{enose\_sps.dsp} vs SciPy / NumPy}
+\label{tab:dsp_verify}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llc}
+\toprule
+\textbf{Algoritma} & \textbf{Cakupan Uji} & \textbf{Galat Maks.} \\
+\midrule
+\texttt{convolve} & \texttt{full}, \texttt{same}, \texttt{valid} & $4{,}44 \times 10^{-16}$ \\
+\texttt{savgol} & Koef. \& filter ($d=0,1,2$) & $6{,}66 \times 10^{-16}$ \\
+\texttt{xcorr} & Lag penuh \& \texttt{maxlags} & $2{,}56 \times 10^{-13}$ \\
+DFT/FFT/Goertzel & Radix-2 ($64$), Bluestein ($100$) & $1{,}17 \times 10^{-12}$ \\
+\texttt{periodogram}/\texttt{welch} & Hann, PSD \emph{density} & $5{,}33 \times 10^{-15}$ \\
+\texttt{fir\_design} & LP, HP, BP (61 tap) & $5{,}55 \times 10^{-17}$ \\
+\texttt{butter} \& \texttt{freqz} & Orde-3 ($0{,}01$; $0{,}07\text{ Hz}$) & $1{,}24 \times 10^{-10}$ \\
+\texttt{lfilter\_zi}/\texttt{filtfilt} & LP/HP fasa-nol & $6{,}34 \times 10^{-10}$ \\
+\texttt{decimate\_fir}/Median & $100\to 1\text{ Hz}$; $k=5$ & $1{,}90 \times 10^{-4}$ / $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Pra-pemrosesan dan Analisis Spektral UCI 322 (Bagian 1.1--1.5)}
-% TODO (Anggota UCI 322):
-% - Interpolasi grid seragam 100 Hz (duplikat & skipped timestamps).
-% - Welch PSD, bandwidth daya 99%, interferensi ~40 Hz, risiko aliasing.
-% - Desimasi FIR dua tahap 100 -> 10 -> 1 Hz, pengecualian kanal 2 rusak, warm-up t < 1200 s.
-% - Turunan Savitzky-Golay vs beda hingga + tabel step response (tau+, tau-, delay per sensor).
+\subsubsection{Audit Kualitas Data dan Interpolasi 100 Hz}
+Berkas \texttt{ethylene\_CO.txt} berisi $4.208.261$ baris ($0\text{--}42.087{,}55\text{ s}$) dan \texttt{ethylene\_methane.txt} berisi $4.178.504$ baris ($0\text{--}41.790{,}19\text{ s}$). Kedua berkas memiliki \emph{jitter} waktu pencuplikan:
+\begin{itemize}
+  \item \texttt{ethylene\_CO}: $122.672$ cap waktu duplikat ($\Delta t = 0$), $122.684$ terlewat $\Delta t = 0{,}02\text{ s}$ (total $\Delta t \ge 0{,}015\text{ s}$ adalah $122.753$, maks. $0{,}38\text{ s}$), terinterpolasi menjadi $4.208.756$ titik grid seragam $100\text{ Hz}$. Kanal~2 (\texttt{ch2}) rusak parah ($\le 0$ pada $19{,}826\%$ total sampel dan $20{,}331\%$ pasca-pemanasan, rentang $[-36{,}49;\, 28.116{,}51]$) sehingga dikeluarkan eksplisit menjadi 15 kanal valid.
+  \item \texttt{ethylene\_methane}: $104.950$ duplikat, $104.928$ terlewat $\Delta t = 0{,}02\text{ s}$ (total $104.999$, maks. $0{,}27\text{ s}$), grid $100\text{ Hz}$ $= 4.179.020$ titik. Kanal~2 sehat ($0\%$ nilai $\le 0$, min. $1.568{,}88$).
+\end{itemize}
+Selama fasa pemanasan awal $t < 1200\text{ s}$ ($120.000$ titik @ $100\text{ Hz}$), kanal \texttt{ch1--ch8} bernilai negatif dan \texttt{ch9, 10, 13, 14} mengalami peluruhan tajam awal; membuang $t < 1200\text{ s}$ memastikan seluruh kanal valid positif ($\min G = 208{,}86$ pada \texttt{ethylene\_CO} dan $423{,}98$ pada \texttt{ethylene\_methane}) sebelum transformasi $y_i = \ln G_i$.
+
+\subsubsection{Welch PSD, Desimasi FIR Dua Tahap, dan Risiko Aliasing}
+Estimasi PSD Welch (\texttt{dsp.welch}, \texttt{nperseg=4096}, \emph{overlap} 50\%, Hann) pada sinyal $100\text{ Hz}$ (Gambar~\ref{fig:part1_psd_fir}a) menunjukkan bahwa pada kanal responsif (\texttt{ch1, ch3, ch4, ch5}), $99\%$ daya sinyal kimia berada di bawah $0{,}073\text{--}0{,}098\text{ Hz}$, sedangkan puncak interferensi tajam muncul di $39{,}9902\text{ Hz}$ ($\mathrm{PSD} = 2{,}52\text{--}15{,}36$) disertai derau pita lebar hingga $50\text{ Hz}$ (pada \texttt{ch9}/\texttt{ch13} dengan variansi kimia lebih kecil, $\mathrm{BW}_{99\%}$ meluas ke $47{,}31$/$41{,}65\text{ Hz}$). Jika didesimasi langsung ke $1\text{ Hz}$ ($f_{\mathrm{Nyq}} = 0{,}5\text{ Hz}$) tanpa filter anti-aliasing, garis $39{,}99\text{ Hz}$ akan terlipat ke $|39{,}99 - 40 \times 1| = 0{,}01\text{ Hz}$ dan menumpuk tepat di pita respons kimia.
+
+Desimasi dua tahap $100 \to 10 \to 1\text{ Hz}$ menggunakan \texttt{dsp.fir\_design} (61 tap, jendela Hamming, $f_c = 0{,}8 f_{\mathrm{Nyq,baru}}$ yaitu $4{,}0\text{ Hz}$ pada tahap~1 dan $0{,}4\text{ Hz}$ pada tahap~2) dengan pemfilteran fasa-nol \texttt{filtfilt} (Gambar~\ref{fig:part1_psd_fir}b--d). Evaluasi \texttt{dsp.freqz} membuktikan redaman di tepi Nyquist baru ($5\text{ Hz}$ dan $0{,}5\text{ Hz}$) mencapai $13{,}87\text{ dB}$ (\emph{single-pass}) / $27{,}73\text{ dB}$ (\texttt{filtfilt}), serta pada garis interferensi $40\text{ Hz}$ mencapai $61{,}65\text{ dB}$ / $123{,}29\text{ dB}$. Galat maksimum terhadap \texttt{scipy.signal.firwin + filtfilt} hanya $3{,}64 \times 10^{-12}$ (vs \texttt{scipy.signal.decimate} bawaan 31-tap/kausal $= 9{,}18$). Cache $1\text{ Hz}$ dibangun via \texttt{eas\_data.cache\_322}: ukuran $(42088, 16)$ untuk \texttt{ethylene\_CO} dan $(41791, 16)$ untuk \texttt{ethylene\_methane}.
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{fig1_1_uci322_psd_and_fir_decimation.png}
+\caption{Pra-pemrosesan UCI~322: (a) Welch PSD 100 Hz (garis interferensi $\sim 40\text{ Hz}$); (b--c) Respons magnitudo FIR tahap 1 \& 2; (d) Perbandingan anti-aliased vs naive \texttt{::100}.}
+\label{fig:part1_psd_fir}
+\end{figure*}
+
+\subsubsection{Turunan Savitzky-Golay vs Beda Hingga (1.4)}
+Untuk menaksir $dy_i/dt$ pada residu fisika tanpa memperkuat derau frekuensi tinggi, \texttt{dsp.savgol\_filter} ($p=2$, $W \in \{9, 21\}$) dibandingkan terhadap beda hingga maju dan pusat pada $13.518$ sampel \emph{plateau} tunak ($\ge 80\text{ s}$ konstan). Pada \texttt{ch1}, simpangan baku derau tunak turun dari $0{,}002307$ (FD maju) dan $0{,}002212$ (FD pusat) menjadi $0{,}002095$ ($W=9$) dan $0{,}002025$ ($W=21$), sedangkan rerata 15 kanal turun dari $0{,}001394$ menjadi $0{,}001254$ ($W=9$) dan $0{,}001237$ ($W=21$) dengan galat maks. vs SciPy $7{,}39 \times 10^{-16}$. Gambar~\ref{fig:part1_sg} memperlihatkan kompromi bias-variansi: $W=9$ lebih menjaga ketajaman puncak transien ($|dy/dt|_{\max} = 0{,}0447$ vs $0{,}0255$ pada $W=21$) sekaligus menekan lonjakan lokal di $t=1455\text{ s}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig1_2_uci322_savgol_vs_fd.png}
+\caption{Perbandingan turunan $dy_1/dt$ Savitzky-Golay ($W=9, 21$) vs beda hingga pada transisi (kiri) dan \emph{plateau} tunak (kanan).}
+\label{fig:part1_sg}
+\end{figure}
+
+\subsubsection{Step Response Orde-1 + Tunda dan Lag Korelasi Silang (1.5)}
+Dari $378$ perubahan \emph{set point} pasca-pemanasan pada \texttt{ethylene\_CO}, diperoleh $289$ transisi terisolasi ($\mathrm{durasi} \ge 75\text{ s}$ sebelum dan sesudah tangga). Model $y(t) = y_0 + \Delta y (1 - e^{-\max(t - t_d, 0)/\tau})$ dicocokkan terpisah untuk tangga naik ($\tau_+$) dan turun ($\tau_-$). Tabel~\ref{tab:step15} merangkum median tiap sensor bersama estimasi tunda \texttt{dsp.estimate\_lag} (\texttt{dsp.xcorr}) dan Gambar~\ref{fig:part1_step}. Seluruh sensor menunjukkan asimetri jelas ($\tau_- \approx 20{,}6\text{--}31{,}0\text{ s} > \tau_+ \approx 8{,}4\text{--}29{,}0\text{ s}$) karena proses desorpsi oksigen/gas pada permukaan $\mathrm{SnO}_2$ lebih lambat daripada adsorpsi. Tunda \texttt{xcorr} ($17\text{--}32\text{ s}$ pada turunan dan $21\text{--}50\text{ s}$ pada level) lebih besar dari konstanta waktu teoretis ruang pencampuran $\tau_c = V/Q = 12\text{ s}$ karena kaskade tunda transpor pipa ($\sim 10\text{--}12\text{ s}$), pencampuran $\tau_c = 12\text{ s}$, serta inersia sensor $\tau_i$.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Median Step Response Orde-1 + Tunda dan Lag \texttt{xcorr} (\texttt{ethylene\_CO})}
+\label{tab:step15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Kanal} & $\tau_+$\textbf{ (s)} & $\tau_-$\textbf{ (s)} & $t_d$\textbf{ (s)} & $R^2_{\text{med}}$ & $\text{Lag } y$ & $\text{Lag } \dot{y}$ \\
+\midrule
+\texttt{ch1}  & 25{,}25 & 28{,}96 & 31{,}0 & 0{,}9856 & 47{,}0 & 25{,}0 \\
+\texttt{ch3}  & 12{,}72 & 27{,}04 & 19{,}0 & 0{,}9952 & 39{,}0 & 31{,}0 \\
+\texttt{ch4}  & 12{,}72 & 27{,}04 & 20{,}0 & 0{,}9948 & 39{,}0 & 31{,}0 \\
+\texttt{ch5}  & 9{,}67  & 23{,}58 & 16{,}0 & 0{,}9973 & 34{,}0 & 27{,}0 \\
+\texttt{ch6}  & 8{,}43  & 20{,}56 & 15{,}5 & 0{,}9976 & 21{,}0 & 17{,}0 \\
+\texttt{ch7}  & 9{,}03  & 25{,}25 & 17{,}0 & 0{,}9965 & 34{,}0 & 28{,}0 \\
+\texttt{ch8}  & 9{,}67  & 25{,}25 & 17{,}0 & 0{,}9968 & 34{,}0 & 27{,}0 \\
+\texttt{ch9}  & 28{,}96 & 28{,}96 & 27{,}0 & 0{,}9877 & 49{,}0 & 25{,}0 \\
+\texttt{ch10} & 28{,}96 & 31{,}01 & 28{,}0 & 0{,}9870 & 50{,}0 & 27{,}0 \\
+\texttt{ch11} & 14{,}59 & 27{,}04 & 20{,}0 & 0{,}9945 & 40{,}0 & 32{,}0 \\
+\texttt{ch12} & 14{,}11 & 27{,}04 & 19{,}0 & 0{,}9953 & 38{,}0 & 30{,}0 \\
+\texttt{ch13} & 11{,}09 & 25{,}25 & 16{,}0 & 0{,}9968 & 23{,}0 & 17{,}0 \\
+\texttt{ch14} & 11{,}49 & 25{,}25 & 16{,}0 & 0{,}9965 & 23{,}0 & 17{,}0 \\
+\texttt{ch15} & 11{,}88 & 25{,}25 & 17{,}0 & 0{,}9969 & 35{,}0 & 27{,}0 \\
+\texttt{ch16} & 10{,}36 & 25{,}25 & 17{,}0 & 0{,}9964 & 34{,}0 & 27{,}0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{fig1_3_uci322_step_response_and_lag.png}
+\caption{Analisis transisi terisolasi UCI~322: (a) Pencocokan orde-1 + tunda; (b) Median $\tau_+, \tau_-, t_d$ per sensor; (c) Kurva \texttt{xcorr} vs $\tau_c = 12\text{ s}$.}
+\label{fig:part1_step}
+\end{figure*}
 
 \subsection{Spektrum Modulasi Aliran dan Pemisahan LF/HF UCI 308 (Bagian 1.6)}
-% TODO (Anggota UCI 308): Frekuensi napas f_b (~0.075 Hz), harmonik, resolusi df = fs/N, filter Butterworth orde-3 0.01 Hz LP & 0.07 Hz HP.
+Pada sampel \texttt{eth-1} (\texttt{exp=102}, $f_s = 25\text{ Hz}$), periodogram jendela Hann sepanjang jendela paparan $[40, 170]\text{ s}$ ($N = 3250$ sampel, resolusi frekuensi $\Delta f = f_s / N = 0{,}00769\text{ Hz}$) berhasil mengekstrak frekuensi pernapasan fundamental di $f_b = 0{,}07692\text{ Hz}$ beserta harmoniknya ($0{,}14615\text{ Hz}$ dan $0{,}22308\text{ Hz}$). Pemisahan komponen drift lambat (Butterworth orde-3 LP $0{,}01\text{ Hz}$) dan osilasi cepat (Butterworth orde-3 HP $0{,}07\text{ Hz}$) memakai \texttt{dsp.filtfilt} (galat maks. vs SciPy $3{,}57 \times 10^{-8}$ untuk LP dan $8{,}22 \times 10^{-12}$ untuk HP) sesudah filter median $k=5$ merekonstruksi fitur 13 siklus $A_{\mathrm{lf}}$ dan $A_{\mathrm{hf}}$ pada \texttt{features.csv} dengan rerata korelasi 16 sensor $r = 0{,}99708$ ($A_{\mathrm{lf}}$) dan $r = 0{,}92883$ ($A_{\mathrm{hf}}$) (Gambar~\ref{fig:uci308_spec}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig1_6_uci308_spectrum_and_cycles.png}
+\caption{Bagian 1.6 (UCI~308 \texttt{eth-1}): komponen LP $0{,}01\text{ Hz}$, spektrum Hann ($f_b = 0{,}0769\text{ Hz}$), komponen HP $0{,}07\text{ Hz}$, dan rekonstruksi 13 siklus.}
+\label{fig:uci308_spec}
+\end{figure}
 
 % =============================================================================
-% SECTION III — IDENTIFIKASI SISTEM ODE TERDIFERENSIASI (BAGIAN 2 / P1) (~2.0 halaman)
+% SECTION III — IDENTIFIKASI SISTEM ODE TERDIFERENSIASI (BAGIAN 2 / P1)
 % =============================================================================
-\section{Identifikasi Sistem Dinamis dengan Simulasi ODE (Bagian 2 — UCI 322)}
-% TODO (Anggota UCI 322):
-% - Pers. (2) chamber_response dan Pers. (3) MOXArray.simulate.
-% - Multiple shooting pada [1200, 24000) s, evaluasi free-run 1000 s pada uji [24000, end] s.
-% - Tabel R^2 latih/uji, tau+, tau-, beta per sensor + studi ablasi (simetris vs asimetris, tanpa chamber, dua nilai W).
+\section{Identifikasi Sistem Dinamis dengan Simulasi ODE (Bagian 2 --- UCI 322)}
+
+\subsection{Formulasi Ruang Pencampuran dan Model Larik MOX}
+Dinamika konsentrasi aktual di dalam ruang sensor dimodelkan oleh diskretisasi \emph{zero-order hold} Pers.~\eqref{eq:chamber} (\texttt{chamber\_response}) dengan $\tau_c = 12\text{ s}$ dan tunda transpor $t_d = 10\text{ s}$ (berbasis pengamatan awal transisi Bagian 1.5):
+\begin{equation}
+\label{eq:chamber}
+c[n] = a\,c[n-1] + (1 - a)\,c_{\mathrm{in}}[n - n_d], \quad a = e^{-T_s / \tau_c}.
+\end{equation}
+Respons log-konduktansi tiap sensor $y_i = \ln G_i$ dimodelkan oleh Pers.~\eqref{eq:yeq}--\eqref{eq:mox_ode} (\texttt{MOXArray.simulate}) dengan kesetimbangan hukum daya dan konstanta waktu asimetris:
+\begin{equation}
+\label{eq:yeq}
+y_{\mathrm{eq},i}(c_X, c_E) = g_{0,i} + \beta_i \ln\!\left(1 + k_{X,i} c_X + k_{E,i} c_E\right),
+\end{equation}
+\begin{equation}
+\label{eq:mox_ode}
+y_i[n+1] = y_i[n] + \frac{T_s}{\tau_i(\pm)}\left(y_{\mathrm{eq},i}[n] - y_i[n]\right).
+\end{equation}
+Keenam parameter $\{g_0, k_X, k_E, \beta, \tau_+, \tau_-\}$ per sensor dilatih dengan metode \emph{multiple shooting} memakai jendela acak $W = 300\text{ s}$ ($400$ langkah Adam, \emph{batch} 24, inisialisasi $g_0$ dari garis dasar gas nol serta pra-fit kesetimbangan tunak khusus pada rentang latih $[1200, 24000)\text{ s}$). Pengujian dilakukan secara ketat pada $[24000, \text{akhir}]\text{ s}$ dalam mode \emph{free-run} yang diinisialisasi ulang setiap $1000\text{ s}$.
+
+\subsection{Hasil Identifikasi per Sensor dan Diagnosis Sensor Drift}
+Tabel~\ref{tab:p2_sensors} dan Gambar~\ref{fig:p2_freerun} menyajikan performa identifikasi. Rerata $R^2$ seluruh 15 kanal mencapai $0{,}8871$ (latih) dan $0{,}7091$ (uji), sedangkan pada 12 kanal non-drift rerata $R^2$ uji mencapai $\mathbf{0{,}8828}$ (tertinggi pada \texttt{ch1} $= 0{,}9600$, \texttt{ch7} $= 0{,}9429$, \texttt{ch8} $= 0{,}9423$, \texttt{ch4} $= 0{,}9399$, \texttt{ch3} $= 0{,}9359$). Pola $\tau_-$ ($19{,}8\text{--}40{,}6\text{ s}$) yang lebih besar daripada $\tau_+$ ($4{,}9\text{--}31{,}2\text{ s}$) konsisten dengan temuan step-response Bagian 1.5 (Gambar~\ref{fig:part1_step}b dan~\ref{fig:p2_ablation}b).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Hasil Identifikasi Sistem Bagian 2 (P1) per Sensor (\texttt{W=300 s})}
+\label{tab:p2_sensors}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Kanal} & $R^2_{\text{latih}}$ & $R^2_{\text{uji}}$ & $\tau_+$\textbf{ (s)} & $\tau_-$\textbf{ (s)} & $\beta$ \\
+\midrule
+\texttt{ch1}  & 0{,}9787 & \textbf{0{,}9600} & 31{,}17 & 40{,}59 & 0{,}316 \\
+\texttt{ch3}  & 0{,}9267 & 0{,}9359 & 17{,}23 & 38{,}69 & 0{,}410 \\
+\texttt{ch4}  & 0{,}9311 & 0{,}9399 & 17{,}38 & 38{,}63 & 0{,}413 \\
+\texttt{ch5}  & 0{,}9193 & 0{,}8582 & 8{,}77  & 24{,}20 & 0{,}304 \\
+\texttt{ch6}  & 0{,}9108 & 0{,}8222 & 4{,}92  & 19{,}80 & 0{,}262 \\
+\texttt{ch7}  & 0{,}9342 & 0{,}9429 & 14{,}66 & 23{,}12 & 0{,}414 \\
+\texttt{ch8}  & 0{,}9341 & 0{,}9423 & 14{,}51 & 22{,}73 & 0{,}415 \\
+\texttt{ch9}* & 0{,}6811 & $-0{,}1202$ & 569{,}85 & 224{,}11 & 0{,}526 \\
+\texttt{ch10}*& 0{,}7018 & 0{,}0691 & 385{,}93 & 157{,}15 & 0{,}475 \\
+\texttt{ch11} & 0{,}9146 & 0{,}8827 & 19{,}25 & 42{,}52 & 0{,}400 \\
+\texttt{ch12} & 0{,}9272 & 0{,}9153 & 17{,}29 & 34{,}00 & 0{,}399 \\
+\texttt{ch13}*& 0{,}8137 & 0{,}0945 & 4{,}55  & 49{,}81 & 0{,}217 \\
+\texttt{ch14} & 0{,}8940 & 0{,}5912 & 7{,}42  & 37{,}89 & 0{,}222 \\
+\texttt{ch15} & 0{,}9089 & 0{,}8849 & 15{,}79 & 30{,}07 & 0{,}401 \\
+\texttt{ch16} & 0{,}9298 & 0{,}9177 & 14{,}55 & 21{,}52 & 0{,}412 \\
+\midrule
+\textbf{Rerata (15 / 12*)} & 0{,}8871 & 0{,}7091 / \textbf{0{,}8828} & 15{,}79$^\dagger$ & 37{,}89$^\dagger$ & 0{,}400$^\dagger$ \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize *Kanal dengan drift kuat. $^\dagger$Nilai median dari 15 kanal.}
+\end{tabular}
+\end{table}
+
+Penyebab fisis $R^2$ uji rendah pada 4 kanal teridentifikasi jelas: (1)~\textbf{\texttt{ch9} \& \texttt{ch10}} mengalami \emph{drift} garis dasar naik hingga $+1{,}0$ satuan log sejak $t=1200\text{ s}$ (konduktansi naik $>2{,}7\times$) sekaligus kehilangan kepekaan terhadap etilena pada rentang uji, sehingga $g_0$ statis gagal dan $\tau_+$ menggelembung ke $386\text{--}570\text{ s}$; (2)~\textbf{\texttt{ch13} \& \texttt{ch14}} mengalami \emph{drift} garis dasar turun ($-0{,}11$ dan $-0{,}07$ satuan log dari latih ke uji) pada rentang dinamik sinyal kimia yang kecil ($\mathrm{std}\approx 0{,}13\text{--}0{,}15$), menghasilkan rasio sinyal-terhadap-drift rendah (Gambar~\ref{fig:p2_freerun} bawah); serta (3)~ketidaklinearan adsorpsi kompetitif campuran biner tidak sepenuhnya tertangkap oleh penjumlahan linear $k_X c_X + k_E c_E$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig2_1_uci322_freerun_test_1000s.png}
+\caption{Simulasi \emph{free-run} 1000 s pada data uji $[25000, 26000)\text{ s}$: kanal akurat (\texttt{ch1, ch3, ch7}) vs kanal drift (\texttt{ch9, ch13}).}
+\label{fig:p2_freerun}
+\end{figure}
+
+\subsection{Studi Ablasi Bagian 2}
+Tiga studi ablasi pada Tabel~\ref{tab:p2_ablation} dan Gambar~\ref{fig:p2_ablation} membuktikan kontribusi setiap komponen model: memaksakan $\tau_+ = \tau_-$ (\texttt{symmetric}) menurunkan $R^2_{\text{train}}$ dan $R^2_{\text{uji, 12ch}}$; meniadakan \texttt{chamber\_response} (\texttt{no\_chamber}) menjatuhkan $R^2_{\text{uji, 12ch}}$ sebesar $-0{,}0313$ sekaligus menggandakan $\tau_+$ dan $\tau_-$ ($31{,}94\text{ s}$ dan $86{,}70\text{ s}$) karena sensor dipaksa menyerap lag ruang; sementara jendela $W=60\text{ s}$ terlalu pendek dibandingkan durasi tangga $75\text{--}100\text{ s}$ sehingga performa $W=300\text{--}600\text{ s}$ lebih stabil.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Studi Ablasi Bagian 2 (\texttt{symmetric}, \texttt{no\_chamber}, dan Panjang $W$)}
+\label{tab:p2_ablation}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Konfigurasi} & $\bar{R}^2_{\text{latih}}$ & $\bar{R}^2_{\text{uji}}$ & $\bar{R}^2_{\text{uji,12}}$ & $\tilde{\tau}_+$\textbf{ (s)} & $\tilde{\tau}_-$\textbf{ (s)} \\
+\midrule
+\textbf{Baseline (Asym+Ch, $W{=}300$)} & 0{,}8871 & 0{,}7091 & \textbf{0{,}8828} & 15{,}79 & 37{,}89 \\
+(a) \texttt{symmetric} ($\tau_+=\tau_-$) & 0{,}8794 & 0{,}7117 & 0{,}8778 & 19{,}43 & 19{,}43 \\
+(b) \texttt{no\_chamber} & 0{,}8769 & 0{,}6885 & 0{,}8515 & 31{,}94 & 86{,}70 \\
+(c1) Pendek $W{=}60\text{ s}$ & 0{,}8708 & 0{,}6881 & 0{,}8829 & 16{,}59 & 38{,}26 \\
+(c2) Panjang $W{=}600\text{ s}$ & \textbf{0{,}8909} & \textbf{0{,}7125} & 0{,}8784 & 15{,}73 & 35{,}82 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{fig2_2_uci322_part2_r2_tau_ablation.png}
+\caption{(a) $R^2$ latih vs uji per kanal; (b) Perbandingan $\tau_+, \tau_-$ Bagian 2 vs Bagian 1.5; (c) Ringkasan 3 studi ablasi.}
+\label{fig:p2_ablation}
+\end{figure*}
 
 % =============================================================================
-% SECTION IV — MASALAH INVERS & PINN KONTINU (BAGIAN 3 & 4) (~3.5 halaman)
+% SECTION IV — MASALAH INVERS & PINN KONTINU (BAGIAN 3 & 4)
 % =============================================================================
-\section{Estimasi Konsentrasi Invers (Bagian 3 — UCI 322) dan PINN Autograd (Bagian 4 — UCI 308)}
+\section{Estimasi Konsentrasi Invers (Bagian 3 --- UCI 322) dan PINN Autograd (Bagian 4 --- UCI 308)}
 
 \subsection{Bagian 3 (P2): Masalah Invers UCI 322 dengan Residu Fisika}
-% TODO (Anggota UCI 322):
-% - Grid fraksi label {1.0, 0.1, 0.03} x lambda {0, 1e-3, 1e-2, 1e-1, 1} x 3 seed (2026, 2027, 2028).
-% - Perbandingan vs baseline physics-only pointwise dan data-only (lambda=0): RMSE, R^2, lag_s (rerata +- std).
+Parameter Bagian 2 dibekukan untuk mendefinisikan residu ODE Pers.~\eqref{eq:p3_res} (\texttt{MOXArray.residual}):
+\begin{equation}
+\label{eq:p3_res}
+r_i[n] = \frac{dy_i}{dt}[n] - \frac{y_{\mathrm{eq},i}(\hat{c}[n]) - y_i[n]}{\tau_i(\pm)},
+\end{equation}
+dengan $dy_i/dt$ dihitung menggunakan \texttt{dsp.savgol\_filter} ($W=15, p=2$). Arsitektur estimator berjendela \texttt{ConcentrationEstimator} ($2H+1 = 31\text{ s}$) dilatih dengan fungsi rugi $L = L_{\mathrm{data}} + \lambda L_{\mathrm{phys}}$. Agar $\lambda \in \{0, 10^{-3}, 10^{-2}, 10^{-1}, 1\}$ dapat ditafsirkan seimbang, label dinormalisasi per gas dengan $\sigma_{c,g} = \mathrm{std}(c_{\mathrm{latih,lbl}})$ dan residu $r_i$ (satuan $\text{s}^{-1}$, variansi mentah $\sim 10^{-4}$) dinormalisasi per sensor dengan $\sigma_{\dot{y},i} = \mathrm{std}(dy_i/dt)_{\mathrm{latih}}$ sehingga keduanya berorde $O(1)$.
+
+Rentang latih $[1200, 24000)\text{ s}$ dibagi ketat: 80\% pertama ($[1200, 19439]\text{ s}$, 91 blok @ $200\text{ s}$) untuk pelatihan berlabel fraksi $\{1{,}0;\, 0{,}1;\, 0{,}03\}$ (masing-masing $18.240$, $1.800$, dan $600$ sampel) serta residu fisika tak berlabel pada seluruh $18.240$ titik latih; 20\% terakhir ($[19440, 23999]\text{ s}$, $4.560$ sampel) sebagai validasi; dan $[24000, 42087]\text{ s}$ ($18.088$ sampel) khusus pengujian tanpa pernah dievaluasi residunya saat pelatihan.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Hasil Grid Bagian 3 (Rerata $\pm$ SD atas 3 Seed) vs Baseline (\texttt{physics\_only})}
+\label{tab:p3_grid}
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{cc|cc|cc|c}
+\toprule
+\textbf{Frak} & $\lambda$ & \textbf{RMSE CO} & \textbf{RMSE Et.} & $R^2$\textbf{ CO} & $R^2$\textbf{ Et.} & \textbf{Lag (s)} \\
+\midrule
+\multicolumn{2}{c|}{\texttt{physics\_only}} & 144{,}26 & 4{,}11 & 0{,}176 & 0{,}486 & 23{,}0 / 19{,}0 \\
+\midrule
+1{,}0 & 0 & 55{,}10$\pm$4{,}31 & 2{,}00$\pm$0{,}10 & 0{,}879 & 0{,}878 & 3{,}3 / 4{,}3 \\
+1{,}0 & $10^{-3}$ & \textbf{53{,}96$\pm$2{,}69} & \textbf{1{,}93$\pm$0{,}05} & \textbf{0{,}885} & \textbf{0{,}887} & 3{,}7 / 4{,}3 \\
+1{,}0 & $10^{-2}$ & 62{,}15$\pm$0{,}11 & 1{,}96$\pm$0{,}08 & 0{,}847 & 0{,}883 & 4{,}0 / 5{,}3 \\
+1{,}0 & $10^{-1}$ & 88{,}83$\pm$2{,}43 & 2{,}59$\pm$0{,}04 & 0{,}687 & 0{,}796 & 12{,}0 / 14{,}0 \\
+1{,}0 & 1 & 122{,}63$\pm$2{,}99 & 3{,}14$\pm$0{,}01 & 0{,}404 & 0{,}701 & 17{,}0 / 19{,}7 \\
+\midrule
+0{,}1 & 0 & 134{,}28$\pm$20{,}09 & 3{,}97$\pm$0{,}46 & 0{,}270 & 0{,}514 & 16{,}7 / 9{,}7 \\
+0{,}1 & $10^{-3}$ & \textbf{132{,}29$\pm$14{,}28} & 3{,}95$\pm$0{,}28 & \textbf{0{,}299} & 0{,}523 & 16{,}0 / 9{,}0 \\
+0{,}1 & $10^{-2}$ & 135{,}33$\pm$16{,}50 & \textbf{3{,}42$\pm$0{,}60} & 0{,}264 & 0{,}634 & 19{,}0 / 11{,}0 \\
+0{,}1 & $10^{-1}$ & 138{,}39$\pm$9{,}62 & \textbf{3{,}42$\pm$0{,}31} & 0{,}238 & \textbf{0{,}642} & 20{,}7 / 18{,}7 \\
+0{,}1 & 1 & 135{,}55$\pm$0{,}37 & 3{,}49$\pm$0{,}15 & 0{,}273 & 0{,}628 & 19{,}7 / 19{,}3 \\
+\midrule
+0{,}03 & 0 & 166{,}29$\pm$23{,}39 & 4{,}36$\pm$0{,}89 & $-0{,}116$ & 0{,}398 & 9{,}7 / 14{,}7 \\
+0{,}03 & $10^{-3}$ & 144{,}24$\pm$16{,}04 & 4{,}49$\pm$0{,}66 & 0{,}166 & 0{,}373 & 12{,}7 / 17{,}7 \\
+0{,}03 & $10^{-2}$ & 142{,}68$\pm$23{,}05 & 3{,}90$\pm$0{,}45 & 0{,}173 & 0{,}531 & 16{,}3 / 18{,}3 \\
+0{,}03 & $10^{-1}$ & 147{,}08$\pm$17{,}37 & \textbf{3{,}81$\pm$0{,}23} & 0{,}132 & \textbf{0{,}557} & 17{,}3 / 20{,}0 \\
+0{,}03 & 1 & \textbf{141{,}07$\pm$8{,}45} & 3{,}88$\pm$0{,}30 & \textbf{0{,}210} & 0{,}539 & 20{,}3 / 20{,}0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{fig3_1_uci322_rmse_heatmap.png}
+\caption{Heatmap RMSE uji (ppm) CO dan Etilena melintasi fraksi label dan $\lambda$.}
+\label{fig:p3_heatmap}
+\end{figure*}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig3_2_uci322_pred_vs_true_1200s.png}
+\caption{Prediksi vs kebenaran pada 1200 s uji: suku fisika ($\lambda=1$) menekan halusinasi CO palsu saat pulsa etilena murni ($t=25700\text{--}26200\text{ s}$).}
+\label{fig:p3_pred}
+\end{figure}
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{fig3_3_uci322_lambda_tradeoff_and_lag.png}
+\caption{Kurva kompromi RMSE (ppm) dan pergeseran lag efektif terhadap $\lambda$ di seluruh fraksi label.}
+\label{fig:p3_lag}
+\end{figure*}
+
+Tabel~\ref{tab:p3_grid} serta Gambar~\ref{fig:p3_heatmap}--\ref{fig:p3_lag} menjelaskan kapan suku fisika membantu dan merugikan: (1)~\textbf{Membantu saat label langka}: pada $\text{frac}=0{,}03$ (hanya 3 blok $=600\text{ s}$), model data-saja ($\lambda=0$) mengalami \emph{overfitting} berat ($R^2_{\mathrm{CO}}=-0{,}116$; halusinasi CO palsu saat pulsa etilena di Gambar~\ref{fig:p3_pred}). Pemilihan $\lambda$ via validasi memilih $\lambda=1$ (\texttt{val\_loss} turun $1{,}166 \to 0{,}514$), menekan RMSE CO ke $141{,}07\text{ ppm}$ ($R^2=+0{,}210$) dan melampaui baik $\lambda=0$ maupun \texttt{physics\_only}. Pada $\text{frac}=0{,}1$, RMSE etilena turun dari $3{,}97$ ke $3{,}42\text{ ppm}$ ($\lambda=0{,}01\text{--}0{,}1$). (2)~\textbf{Merugikan saat label penuh dan $\lambda$ tinggi}: pada $\text{frac}=1{,}0$, regularisasi sangat ringan $\lambda=10^{-3}$ sedikit memperbaiki RMSE ($53{,}96$ / $1{,}93\text{ ppm}$), namun $\lambda \ge 0{,}01$ mulai memperburuk CO dan $\lambda \ge 0{,}1$ memperburuk kedua gas ($88{,}83\text{--}122{,}63\text{ ppm}$) serta menggeser lag efektif dari $3{,}3\text{ s}$ ke $12{,}0\text{--}17{,}0\text{ s}$ (mendekati lag \texttt{physics\_only} $23{,}0\text{ s}$), karena Pers.~\eqref{eq:p3_res} memaksakan prediksi mengikuti konsentrasi \emph{dalam ruang pencampuran} $c_{\mathrm{chamber}}(t)$ yang tertunda dibanding \emph{set point} hulu $c_{\mathrm{in}}(t)$, sekaligus membawa bias drift dari \texttt{ch9, 10, 13}.
 
 \subsection{Bagian 4 (P3): PINN Waktu-Kontinu \texttt{torch.autograd} pada UCI 308}
-% TODO (Anggota UCI 308):
-% - Dekomposisi t -> [y_hat_1..16, u(t)] (FourierNet), constraint ambiguitas K_1=1 / max(u)=1, tau_i >= tau_min.
-% - Validasi respons frekuensi |Y_i(f_b)| / (K_i |U(f_b)|) vs kurva teori orde-1 dan CV tau_i lintas >= 3 kelas.
+Sinyal $25\text{ Hz}$ UCI~308 didesimasi anti-aliasing ke $5\text{ Hz}$ dan dinormalisasi per sensor. Jaringan \texttt{FourierNet} memetakan waktu kontinu $t_{\mathrm{norm}} \in [0, 1] \to [\hat{y}_1, \dots, \hat{y}_{16}, u(t)]$ dengan turunan eksak $\partial \hat{y}_i / \partial t$ dihitung memakai \texttt{torch.autograd.grad} pada $512$ titik kolokasi acak setiap iterasi untuk menegakkan Pers.~\eqref{eq:p4_ode}:
+\begin{equation}
+\label{eq:p4_ode}
+\tau_i \frac{d\hat{y}_i}{dt} + \hat{y}_i - K_i u(t) = 0.
+\end{equation}
+Ambiguitas skala ($K_i \leftrightarrow u$) dan sensor tercepat diatasi dengan $u = \mathrm{softplus}(\cdot) \ge 0$, penjangkaran $\max_t u(t) = 1$, serta batas bawah $\tau_i = \tau_{\min} + \exp(\theta_i) \ge \tau_{\min}$ (baku $\tau_{\min}=1{,}0\text{ s}$).
+
+Pelatihan pada 3 kelas berbeda (\texttt{eth-1\_exp102}, \texttt{ace-1\_exp106}, dan campuran \texttt{ace-0.1-eth-1\_exp147}) menghasilkan kecocokan sangat tinggi dengan rerata $R^2$ berturut-turut $0{,}99601$, $0{,}99657$, dan $0{,}99735$ serta konsistensi $\tau_i$ lintas kelas dengan median koefisien variasi $\mathrm{CV} = 0{,}1077$ (Gambar~\ref{fig:uci308_pinn1}--\ref{fig:uci308_pinn2}). Studi sensitivitas $\tau_{\min}$ pada Tabel~\ref{tab:p4_tmin} mengonfirmasi bahwa $\tau_{\min}=1{,}0\text{ s}$ memberi MSE paling kecil ($0{,}000328$) tanpa menjepit sensor tercepat (\texttt{min }$\hat{\tau} = 2{,}00\text{ s}$).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Sensitivitas $\tau_{\min}$ pada Sampel \texttt{eth-1\_exp102} (UCI 308)}
+\label{tab:p4_tmin}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{ccccc}
+\toprule
+$\tau_{\min}$\textbf{ (s)} & $\min \hat{\tau}_i$\textbf{ (s)} & \textbf{Median }$\hat{\tau}_i$\textbf{ (s)} & \textbf{Rerata }$R^2$ & \textbf{Fit MSE} \\
+\midrule
+0{,}2 & 2{,}993 & 6{,}733 & 0{,}99382 & 0{,}000521 \\
+\textbf{1{,}0} & \textbf{2{,}002} & \textbf{8{,}743} & \textbf{0{,}99601} & \textbf{0{,}000328} \\
+2{,}5 & 4{,}640 & 7{,}478 & 0{,}99298 & 0{,}000592 \\
+5{,}0 & 6{,}427 & 8{,}321 & 0{,}99195 & 0{,}000681 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Validasi ranah frekuensi (Gambar~\ref{fig:uci308_pinn2}a) membandingkan rasio terukur $|Y_i(f_b)| / (K_i |U(f_b)|)$ terhadap kurva teori orde-1 $1/\sqrt{1 + (2\pi f_b \tau_i)^2}$ pada $f_b = 0{,}0768\text{ Hz}$. Secara teoretis, uji fasa $\phi(\tau_i) = -\arctan(2\pi f_b \tau_i)$ tidak peka ketika $2\pi f_b \tau_i \gg 1$ (pada $\tau_i \in [10, 29]\text{ s}$, $2\pi f_b \tau_i \approx 4{,}8\text{--}14{,}0$): sudut fasa jenuh mendekati $-90^\circ$ dengan kepekaan $|\partial \phi / \partial \tau| = 2\pi f_b / (1 + (2\pi f_b \tau)^2) \propto \tau^{-2}$ sehingga sedikit derau estimasi fasa menghasilkan galat $\tau$ yang sangat besar, tidak seperti rasio magnitudo yang meluruh perlahan $\propto (2\pi f_b \tau)^{-1}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig4_1_latent_u_and_sensor_fit.png}
+\caption{Bagian 4 (\texttt{eth-1\_exp102}): masukan laten $u(t)$ dan kecocokan $\hat{y}_i(t)$ pada S1, S4, S10, S15.}
+\label{fig:uci308_pinn1}
+\end{figure}
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{fig4_2_frequency_validation_and_tau_stability.png}
+\caption{(a) Validasi rasio magnitudo pada $f_b$; (b) Stabilitas $\tau_i$ (rerata $\pm$ SD) lintas 3 kelas gas ($\mathrm{CV}_{\mathrm{med}}=0{,}1077$).}
+\label{fig:uci308_pinn2}
+\end{figure*}
 
 % =============================================================================
-% SECTION V — BAGIAN BONUS: KOMPENSASI DRIFT 36 BULAN (UCI 270) (~2.5 halaman)
+% SECTION V — BAGIAN BONUS: KOMPENSASI DRIFT 36 BULAN (UCI 270)
 % =============================================================================
 \section{Bagian Bonus: Analisis EMA dan Kompensasi Drift 36 Bulan (UCI 270)}
 
@@ -119,7 +404,7 @@ Dataset UCI~270 terdiri atas $13.910$ sampel berdimensi $128$ fitur ($16\text{ s
 \end{table}
 
 \subsection{B.1: Konstanta Waktu Ekuivalen Filter EMA vs Respons Tunak $\Delta R$}
-Filter IIR \emph{Exponential Moving Average} (EMA) pada `eas\_physics.py` didefinisikan oleh:
+Filter IIR \emph{Exponential Moving Average} (EMA) pada \texttt{eas\_physics.py} didefinisikan oleh:
 \begin{equation}
 e[k] = (1 - \alpha)\,e[k-1] + \alpha\,(r[k] - r[k-1]),
 \end{equation}
@@ -170,12 +455,12 @@ dengan encoder $f_\theta(\ln(\Delta R) - \alpha - \delta(b)) \to \ln(\hat{c})$. 
 \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure*}[htbp]
 \centering
-\includegraphics[width=\columnwidth]{uci270_b3_rel_rmse_comparison.png}
+\includegraphics[width=0.90\textwidth]{uci270_b3_rel_rmse_comparison.png}
 \caption{(a) Relative RMSE per batch (skala log) antara Data-Ridge, Data-MLP, dan Physics Decoder; (b) Peta rasio $\log_2(\mathrm{RMSE}_{\mathrm{phys}}/\mathrm{RMSE}_{\mathrm{MLP}})$ per gas dan batch.}
 \label{fig:uci270_b3}
-\end{figure}
+\end{figure*}
 
 Sebagaimana terlihat pada Tabel~\ref{tab:uci270_b3} dan Gambar~\ref{fig:uci270_b3}, decoder fisika secara drastis menekan galat ekstrapolasi drift pada batch~3, 4, 6, 7, 8, 9, dan~10 (menurunkan \emph{relative RMSE} agregat batch~3--10 dari $5{,}771$ pada MLP menjadi $0{,}783$). Namun, \textbf{batch~5 secara agregat memburuk} terhadap MLP ($0{,}382$ vs $0{,}237$), demikian pula pasangan gas-batch tertentu seperti asetaldehida (B5--B8, B10), amonia (B4--B6), etanol (B5, B7), dan toluena (B9: $1{,}144$ vs $0{,}696$).
 
@@ -184,16 +469,21 @@ Pada persamaan $\ln(\Delta R_s) = \alpha_s + \delta_s(b) + \beta_s \ln(\hat{c})$
 
 \begin{figure*}[htbp]
 \centering
-\includegraphics[width=\textwidth]{uci270_ambiguity_analysis.png}
+\includegraphics[width=0.92\textwidth]{uci270_ambiguity_analysis.png}
 \caption{Bukti ambiguitas drift vs konsentrasi: (a) Pergeseran paralel $\ln(\Delta R)$ vs $\ln(c)$ etanol antar-batch; (b) Proyeksi PCA $\ln(\Delta R)$ beserta lintasan centroid batch B1$\to$B10 yang hampir sejajar vektor $\beta_g$; (c) Evolusi offset drift terestimasi $\bar{\delta}_s(b)$.}
 \label{fig:uci270_ambig}
 \end{figure*}
 
 % =============================================================================
-% SECTION VI — KESIMPULAN (~0.5 halaman)
+% SECTION VI — KESIMPULAN
 % =============================================================================
 \section{Kesimpulan}
-% TODO (Semua Anggota): Sintesis temuan Bagian 1--4 dan Bagian Bonus (keunggulan PINN dalam efisiensi label & kompensasi drift, serta batasan identifiabilitas pada drift tak terawasi).
+Penerapan pustaka DSP mandiri \texttt{enose\_sps} ($\le 1{,}90 \times 10^{-4}$ terhadap SciPy) bersama kerangka PINN pada tiga dataset larik sensor gas UCI menunjukkan bahwa penyematan pengetahuan fisika secara terukur mengatasi keterbatasan data dunia nyata:
+\begin{enumerate}
+  \item Pada \textbf{UCI~322}, audit kualitas sinyal dan desimasi anti-aliasing dua tahap krusial membuang interferensi $40\text{ Hz}$ dan kanal rusak. Identifikasi ODE asimetris + ruang pencampuran mencapai $R^2$ uji $0{,}8828$ pada 12 kanal stabil, sementara pada masalah invers (P2) regularisasi residu fisika saat label langka ($3\%$) menurunkan RMSE CO dari $166{,}29$ ke $141{,}07\text{ ppm}$ dengan kompromi pergeseran lag jika $\lambda$ terlalu besar saat label berlimpah.
+  \item Pada \textbf{UCI~308}, PINN waktu-kontinu \texttt{FourierNet} + \texttt{torch.autograd} mengekstrak input laten $u(t)$ dan konstanta waktu $\tau_i$ secara konsisten lintas 3 kelas ($R^2 > 0{,}996$, median $\mathrm{CV}=0{,}1077$).
+  \item Pada \textbf{UCI~270}, decoder hukum daya menekan \emph{relative RMSE} drift 36 bulan dari $5{,}771$ menjadi $0{,}783$, dengan catatan identifiabilitas tetap rentan bila vektor drift sejajar dengan sensitivitas gas tanpa label pengikat.
+\end{enumerate}
 
 % =============================================================================
 % DEKLARASI PENGGUNAAN ALAT BANTU AI (Wajib sesuai Bagian 10 PDF)
@@ -202,11 +492,10 @@ Pada persamaan $\ln(\Delta R_s) = \alpha_s + \delta_s(b) + \beta_s \ln(\hat{c})$
 Dalam penyusunan proyek dan laporan ini, alat bantu AI generatif digunakan untuk membantu perancangan kerangka skrip Python, penulisan templat dokumentasi LaTeX, serta pemeriksaan konsistensi sintaks. Seluruh rancangan formulasi matematis, eksekusi eksperimen pada dataset UCI~308, UCI~322, dan UCI~270, validasi numerik terhadap SciPy, serta interpretasi fisis dan analisis galat diverifikasi secara mandiri oleh seluruh anggota kelompok.
 
 \bibliographystyle{IEEEtran}
-% \bibliography{references}
 \begin{thebibliography}{9}
 \bibitem{vergara2012} A.~Vergara dkk., ``Chemical gas sensor drift compensation using classifier ensembles,'' \emph{Sens. Actuators B, Chem.}, vol.~166--167, hal.~320--329, 2012.
 \bibitem{fonollosa2015} J.~Fonollosa, S.~Sheik, R.~Huerta, dan S.~Marco, ``Reservoir computing compensates slow response of chemosensor arrays exposed to fast varying gas concentrations in continuous monitoring,'' \emph{Sens. Actuators B, Chem.}, vol.~215, hal.~618--629, 2015.
-\bibitem{burgués2018} A.~Ziyatdinov dkk. / UCI~308, ``Gas Sensor Array under Flow Modulation Dataset,'' UCI Machine Learning Repository, doi:10.24432/C5BG7G.
+\bibitem{burgues2018} A.~Ziyatdinov dkk. / UCI~308, ``Gas Sensor Array under Flow Modulation Dataset,'' UCI Machine Learning Repository, doi:10.24432/C5BG7G.
 \end{thebibliography}
 
 \end{document}
