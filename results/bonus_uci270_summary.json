@@ -1,0 +1,1181 @@
+{
+  "seed": 2026,
+  "strict_no_leakage": "Labels (ln c) used ONLY from batches 1-2; batches 3-10 provide unlabeled features only.",
+  "n_all_nonpositive_dr_samples": 7,
+  "metadata_verification": {
+    "total_samples": 13910,
+    "n_features": 128,
+    "per_gas": {
+      "ethanol": {
+        "class_id": 1,
+        "count": 2565,
+        "conc_min_ppmv": 2.5,
+        "conc_max_ppmv": 600.0,
+        "batch_counts": {
+          "batch_1": 90,
+          "batch_2": 164,
+          "batch_3": 365,
+          "batch_4": 64,
+          "batch_5": 28,
+          "batch_6": 514,
+          "batch_7": 649,
+          "batch_8": 30,
+          "batch_9": 61,
+          "batch_10": 600
+        }
+      },
+      "ethylene": {
+        "class_id": 2,
+        "count": 2926,
+        "conc_min_ppmv": 2.5,
+        "conc_max_ppmv": 300.0,
+        "batch_counts": {
+          "batch_1": 98,
+          "batch_2": 334,
+          "batch_3": 490,
+          "batch_4": 43,
+          "batch_5": 40,
+          "batch_6": 574,
+          "batch_7": 662,
+          "batch_8": 30,
+          "batch_9": 55,
+          "batch_10": 600
+        }
+      },
+      "ammonia": {
+        "class_id": 3,
+        "count": 1641,
+        "conc_min_ppmv": 2.5,
+        "conc_max_ppmv": 1000.0,
+        "batch_counts": {
+          "batch_1": 83,
+          "batch_2": 100,
+          "batch_3": 216,
+          "batch_4": 12,
+          "batch_5": 20,
+          "batch_6": 110,
+          "batch_7": 360,
+          "batch_8": 40,
+          "batch_9": 100,
+          "batch_10": 600
+        }
+      },
+      "acetaldehyde": {
+        "class_id": 4,
+        "count": 1936,
+        "conc_min_ppmv": 2.5,
+        "conc_max_ppmv": 300.0,
+        "batch_counts": {
+          "batch_1": 30,
+          "batch_2": 109,
+          "batch_3": 240,
+          "batch_4": 30,
+          "batch_5": 46,
+          "batch_6": 29,
+          "batch_7": 744,
+          "batch_8": 33,
+          "batch_9": 75,
+          "batch_10": 600
+        }
+      },
+      "acetone": {
+        "class_id": 5,
+        "count": 3009,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 1000.0,
+        "batch_counts": {
+          "batch_1": 70,
+          "batch_2": 532,
+          "batch_3": 275,
+          "batch_4": 12,
+          "batch_5": 63,
+          "batch_6": 606,
+          "batch_7": 630,
+          "batch_8": 143,
+          "batch_9": 78,
+          "batch_10": 600
+        }
+      },
+      "toluene": {
+        "class_id": 6,
+        "count": 1833,
+        "conc_min_ppmv": 1.0,
+        "conc_max_ppmv": 230.0,
+        "batch_counts": {
+          "batch_1": 74,
+          "batch_2": 5,
+          "batch_3": 0,
+          "batch_4": 0,
+          "batch_5": 0,
+          "batch_6": 467,
+          "batch_7": 568,
+          "batch_8": 18,
+          "batch_9": 101,
+          "batch_10": 600
+        }
+      }
+    },
+    "batch_totals": {
+      "batch_1": 445,
+      "batch_2": 1244,
+      "batch_3": 1586,
+      "batch_4": 161,
+      "batch_5": 197,
+      "batch_6": 2300,
+      "batch_7": 3613,
+      "batch_8": 294,
+      "batch_9": 470,
+      "batch_10": 3600
+    }
+  },
+  "b1_ema_analysis": {
+    "tau_samples_ts1": {
+      "0.001": 999.4999166249727,
+      "0.01": 99.49916247342207,
+      "0.1": 9.491221581029905
+    },
+    "tau_seconds_100hz": {
+      "0.001": 9.994999166249727,
+      "0.01": 0.9949916247342209,
+      "0.1": 0.09491221581029904
+    },
+    "empirical_corr_vs_deltaR": {
+      "norm_dR_R0": {
+        "mean_pearson_r": 0.5051914067412261,
+        "median_pearson_r": 0.6517827405638101,
+        "abs_mean_r": 0.5051914067412261
+      },
+      "ema_rise_0.001": {
+        "mean_pearson_r": 0.9334274288427702,
+        "median_pearson_r": 0.9250742324427959,
+        "abs_mean_r": 0.9334274288427702
+      },
+      "ema_rise_0.01": {
+        "mean_pearson_r": 0.769683974273304,
+        "median_pearson_r": 0.7346914489126254,
+        "abs_mean_r": 0.769683974273304
+      },
+      "ema_rise_0.1": {
+        "mean_pearson_r": 0.6202457865879251,
+        "median_pearson_r": 0.693336277571321,
+        "abs_mean_r": 0.6202457865879251
+      },
+      "ema_decay_0.001": {
+        "mean_pearson_r": -0.9293428153678147,
+        "median_pearson_r": -0.9275377590657354,
+        "abs_mean_r": 0.9293428153678147
+      },
+      "ema_decay_0.01": {
+        "mean_pearson_r": -0.8247394277426104,
+        "median_pearson_r": -0.857039362657162,
+        "abs_mean_r": 0.8247394277426104
+      },
+      "ema_decay_0.1": {
+        "mean_pearson_r": -0.47467198919829956,
+        "median_pearson_r": -0.5884396878632498,
+        "abs_mean_r": 0.47467198919829956
+      }
+    },
+    "closest_feature_to_steady_state": "ema_rise_0.001 / ema_decay_0.001 (alpha=0.001)"
+  },
+  "b3_overall_batches_3_to_10": {
+    "rel_rmse_data_ridge": 6.983642702163244,
+    "rel_rmse_data_mlp": 5.771331997820933,
+    "rel_rmse_physics_decoder": 0.7834912808444845,
+    "log_rmse_data_ridge": 1.221520214819045,
+    "log_rmse_data_mlp": 1.1927909358614421,
+    "log_rmse_physics_decoder": 0.9953375086058099
+  },
+  "b3_batch_comparison": [
+    {
+      "batch": 1,
+      "n_samples": 445,
+      "split": "train_labeled",
+      "rel_rmse_data_ridge": 0.3480908562174006,
+      "rel_rmse_data_mlp": 0.1886266563975408,
+      "rel_rmse_physics_decoder": 0.24515100840584678,
+      "log_rmse_data_ridge": 0.27078944832417345,
+      "log_rmse_data_mlp": 0.12616008115843025,
+      "log_rmse_physics_decoder": 0.2566526021670464,
+      "worsened_vs_mlp": true,
+      "worsened_vs_ridge": false
+    },
+    {
+      "batch": 2,
+      "n_samples": 1241,
+      "split": "train_labeled",
+      "rel_rmse_data_ridge": 0.40731296156895147,
+      "rel_rmse_data_mlp": 0.10714421702851393,
+      "rel_rmse_physics_decoder": 0.14048257077233944,
+      "log_rmse_data_ridge": 0.2779945574828094,
+      "log_rmse_data_mlp": 0.09587446684073826,
+      "log_rmse_physics_decoder": 0.13957808637709573,
+      "worsened_vs_mlp": true,
+      "worsened_vs_ridge": false
+    },
+    {
+      "batch": 3,
+      "n_samples": 1583,
+      "split": "unlabeled_adapt_eval",
+      "rel_rmse_data_ridge": 2.4362811073951183,
+      "rel_rmse_data_mlp": 3.416973146852407,
+      "rel_rmse_physics_decoder": 0.6203477732724143,
+      "log_rmse_data_ridge": 1.0154969707824915,
+      "log_rmse_data_mlp": 0.4727467720058093,
+      "log_rmse_physics_decoder": 0.5043199368829535,
+      "worsened_vs_mlp": false,
+      "worsened_vs_ridge": false
+    },
+    {
+      "batch": 4,
+      "n_samples": 161,
+      "split": "unlabeled_adapt_eval",
+      "rel_rmse_data_ridge": 2.8535308333331177,
+      "rel_rmse_data_mlp": 1.0936446775689959,
+      "rel_rmse_physics_decoder": 0.5089982487763267,
+      "log_rmse_data_ridge": 1.3696972046334925,
+      "log_rmse_data_mlp": 1.3690278401495581,
+      "log_rmse_physics_decoder": 1.3988982682031639,
+      "worsened_vs_mlp": false,
+      "worsened_vs_ridge": false
+    },
+    {
+      "batch": 5,
+      "n_samples": 197,
+      "split": "unlabeled_adapt_eval",
+      "rel_rmse_data_ridge": 1.3741704796333905,
+      "rel_rmse_data_mlp": 0.23742499103732695,
+      "rel_rmse_physics_decoder": 0.38229230578872714,
+      "log_rmse_data_ridge": 0.6367028957276749,
+      "log_rmse_data_mlp": 0.23724648440054574,
+      "log_rmse_physics_decoder": 0.2929805931877767,
+      "worsened_vs_mlp": true,
+      "worsened_vs_ridge": false
+    },
+    {
+      "batch": 6,
+      "n_samples": 2299,
+      "split": "unlabeled_adapt_eval",
+      "rel_rmse_data_ridge": 3.3068075989685277,
+      "rel_rmse_data_mlp": 0.9265123435418892,
+      "rel_rmse_physics_decoder": 0.6577543163624717,
+      "log_rmse_data_ridge": 1.1115199140155851,
+      "log_rmse_data_mlp": 0.9541217185949907,
+      "log_rmse_physics_decoder": 0.49100479085300347,
+      "worsened_vs_mlp": false,
+      "worsened_vs_ridge": false
+    },
+    {
+      "batch": 7,
+      "n_samples": 3613,
+      "split": "unlabeled_adapt_eval",
+      "rel_rmse_data_ridge": 3.751148104563637,
+      "rel_rmse_data_mlp": 9.977622751640554,
+      "rel_rmse_physics_decoder": 1.0026182264188312,
+      "log_rmse_data_ridge": 1.1529803448145182,
+      "log_rmse_data_mlp": 1.327794283983558,
+      "log_rmse_physics_decoder": 0.9033194796110199,
+      "worsened_vs_mlp": false,
+      "worsened_vs_ridge": false
+    },
+    {
+      "batch": 8,
+      "n_samples": 294,
+      "split": "unlabeled_adapt_eval",
+      "rel_rmse_data_ridge": 41.247596372576005,
+      "rel_rmse_data_mlp": 9.048277755423369,
+      "rel_rmse_physics_decoder": 1.2245552128173867,
+      "log_rmse_data_ridge": 1.6216430665872856,
+      "log_rmse_data_mlp": 1.9093629628982685,
+      "log_rmse_physics_decoder": 1.0457963830194796,
+      "worsened_vs_mlp": false,
+      "worsened_vs_ridge": false
+    },
+    {
+      "batch": 9,
+      "n_samples": 470,
+      "split": "unlabeled_adapt_eval",
+      "rel_rmse_data_ridge": 1.2872595487951886,
+      "rel_rmse_data_mlp": 0.7033827403272593,
+      "rel_rmse_physics_decoder": 0.6969637076068212,
+      "log_rmse_data_ridge": 0.9038449306602223,
+      "log_rmse_data_mlp": 0.910661722255475,
+      "log_rmse_physics_decoder": 0.7672638863003268,
+      "worsened_vs_mlp": false,
+      "worsened_vs_ridge": false
+    },
+    {
+      "batch": 10,
+      "n_samples": 3600,
+      "split": "unlabeled_adapt_eval",
+      "rel_rmse_data_ridge": 1.4720936906257556,
+      "rel_rmse_data_mlp": 0.7957889936070147,
+      "rel_rmse_physics_decoder": 0.6506544800329176,
+      "log_rmse_data_ridge": 1.435107839266363,
+      "log_rmse_data_mlp": 1.3734354700324853,
+      "log_rmse_physics_decoder": 1.4208864572377462,
+      "worsened_vs_mlp": false,
+      "worsened_vs_ridge": false
+    }
+  ],
+  "b3_per_gas_batch_table": {
+    "ethanol": [
+      {
+        "batch": 1,
+        "n_samples": 90,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 275.0,
+        "rel_rmse_ridge": 0.6048480257583987,
+        "rel_rmse_mlp": 0.12736560031859032,
+        "rel_rmse_physics": 0.12037062515768537,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 2,
+        "n_samples": 161,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 600.0,
+        "rel_rmse_ridge": 1.0747023887863285,
+        "rel_rmse_mlp": 0.13609098052110977,
+        "rel_rmse_physics": 0.15978014748302913,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 3,
+        "n_samples": 365,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 1.6899995289867846,
+        "rel_rmse_mlp": 7.096816842332892,
+        "rel_rmse_physics": 1.2484094807120205,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 4,
+        "n_samples": 64,
+        "conc_min_ppmv": 50.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.7711992447774341,
+        "rel_rmse_mlp": 1.587477920636737,
+        "rel_rmse_physics": 0.5769938781182603,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 5,
+        "n_samples": 28,
+        "conc_min_ppmv": 100.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.5191002645989792,
+        "rel_rmse_mlp": 0.4074857820841372,
+        "rel_rmse_physics": 0.8061887422994063,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 6,
+        "n_samples": 514,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 1.8441482172852237,
+        "rel_rmse_mlp": 1.321915918213435,
+        "rel_rmse_physics": 1.2166182185430943,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 7,
+        "n_samples": 649,
+        "conc_min_ppmv": 2.5,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.9607184079653966,
+        "rel_rmse_mlp": 0.6710901942341714,
+        "rel_rmse_physics": 0.69290822366641,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 8,
+        "n_samples": 30,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 10.0,
+        "rel_rmse_ridge": 128.93030307976534,
+        "rel_rmse_mlp": 11.670452655492724,
+        "rel_rmse_physics": 2.8902884922764747,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 9,
+        "n_samples": 61,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 10.0,
+        "rel_rmse_ridge": 3.298896723344533,
+        "rel_rmse_mlp": 0.8924414239369128,
+        "rel_rmse_physics": 0.6629674184816444,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 10,
+        "n_samples": 600,
+        "conc_min_ppmv": 2.5,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 3.2299660765294984,
+        "rel_rmse_mlp": 0.7852208752606935,
+        "rel_rmse_physics": 0.39925442253860394,
+        "worsened_vs_mlp": false
+      }
+    ],
+    "ethylene": [
+      {
+        "batch": 1,
+        "n_samples": 98,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 275.0,
+        "rel_rmse_ridge": 0.1726264779607792,
+        "rel_rmse_mlp": 0.09960784485187751,
+        "rel_rmse_physics": 0.133218591836983,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 2,
+        "n_samples": 334,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 300.0,
+        "rel_rmse_ridge": 0.20088111341702378,
+        "rel_rmse_mlp": 0.1579216811203366,
+        "rel_rmse_physics": 0.1925461216932447,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 3,
+        "n_samples": 490,
+        "conc_min_ppmv": 25.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 4.120558412878761,
+        "rel_rmse_mlp": 0.35510907923220786,
+        "rel_rmse_physics": 0.19056780282475183,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 4,
+        "n_samples": 43,
+        "conc_min_ppmv": 100.0,
+        "conc_max_ppmv": 100.0,
+        "rel_rmse_ridge": 5.416471907654452,
+        "rel_rmse_mlp": 0.6702744074595929,
+        "rel_rmse_physics": 0.46361862297487283,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 5,
+        "n_samples": 40,
+        "conc_min_ppmv": 50.0,
+        "conc_max_ppmv": 225.0,
+        "rel_rmse_ridge": 3.0057882250204253,
+        "rel_rmse_mlp": 0.12819931759671443,
+        "rel_rmse_physics": 0.2264219041295313,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 6,
+        "n_samples": 573,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 6.360109869039783,
+        "rel_rmse_mlp": 1.0044971480076446,
+        "rel_rmse_physics": 0.44929049123866516,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 7,
+        "n_samples": 662,
+        "conc_min_ppmv": 2.5,
+        "conc_max_ppmv": 300.0,
+        "rel_rmse_ridge": 8.072617885798785,
+        "rel_rmse_mlp": 1.5079645347274482,
+        "rel_rmse_physics": 1.212871660380705,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 8,
+        "n_samples": 30,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 10.0,
+        "rel_rmse_ridge": 3.680482412397514,
+        "rel_rmse_mlp": 1.0173813498312183,
+        "rel_rmse_physics": 1.1899615446764182,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 9,
+        "n_samples": 55,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 10.0,
+        "rel_rmse_ridge": 0.5636224261431897,
+        "rel_rmse_mlp": 0.8646706314805265,
+        "rel_rmse_physics": 0.49141401645248844,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 10,
+        "n_samples": 600,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.5745039115555981,
+        "rel_rmse_mlp": 0.43970193869122004,
+        "rel_rmse_physics": 0.48917995873415876,
+        "worsened_vs_mlp": true
+      }
+    ],
+    "ammonia": [
+      {
+        "batch": 1,
+        "n_samples": 83,
+        "conc_min_ppmv": 50.0,
+        "conc_max_ppmv": 1000.0,
+        "rel_rmse_ridge": 0.4367116086889834,
+        "rel_rmse_mlp": 0.3841472751947185,
+        "rel_rmse_physics": 0.4886184412853459,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 2,
+        "n_samples": 100,
+        "conc_min_ppmv": 100.0,
+        "conc_max_ppmv": 500.0,
+        "rel_rmse_ridge": 0.17333056717764042,
+        "rel_rmse_mlp": 0.026549930743654908,
+        "rel_rmse_physics": 0.14678729938450896,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 3,
+        "n_samples": 216,
+        "conc_min_ppmv": 100.0,
+        "conc_max_ppmv": 300.0,
+        "rel_rmse_ridge": 0.2391013910852818,
+        "rel_rmse_mlp": 0.2532364286213712,
+        "rel_rmse_physics": 0.12215349948945244,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 4,
+        "n_samples": 12,
+        "conc_min_ppmv": 250.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.2900321743194478,
+        "rel_rmse_mlp": 0.20565696451072715,
+        "rel_rmse_physics": 0.2695971609385823,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 5,
+        "n_samples": 20,
+        "conc_min_ppmv": 250.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.2118329101402417,
+        "rel_rmse_mlp": 0.25170851685302414,
+        "rel_rmse_physics": 0.5340597272951899,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 6,
+        "n_samples": 110,
+        "conc_min_ppmv": 50.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.48944075394359643,
+        "rel_rmse_mlp": 0.363867511615673,
+        "rel_rmse_physics": 0.7019474313254169,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 7,
+        "n_samples": 360,
+        "conc_min_ppmv": 2.5,
+        "conc_max_ppmv": 300.0,
+        "rel_rmse_ridge": 4.246508918418135,
+        "rel_rmse_mlp": 31.49112701519908,
+        "rel_rmse_physics": 2.2084542919782613,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 8,
+        "n_samples": 40,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 120.0,
+        "rel_rmse_ridge": 5.009569777121441,
+        "rel_rmse_mlp": 22.26944453419604,
+        "rel_rmse_physics": 1.2586471969166653,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 9,
+        "n_samples": 100,
+        "conc_min_ppmv": 100.0,
+        "conc_max_ppmv": 120.0,
+        "rel_rmse_ridge": 0.4272077958125638,
+        "rel_rmse_mlp": 0.4690096182901649,
+        "rel_rmse_physics": 0.2365937636788048,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 10,
+        "n_samples": 600,
+        "conc_min_ppmv": 50.0,
+        "conc_max_ppmv": 1000.0,
+        "rel_rmse_ridge": 0.8140857145504363,
+        "rel_rmse_mlp": 1.1233850226373898,
+        "rel_rmse_physics": 0.7841100548382987,
+        "worsened_vs_mlp": false
+      }
+    ],
+    "acetaldehyde": [
+      {
+        "batch": 1,
+        "n_samples": 30,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 300.0,
+        "rel_rmse_ridge": 0.06434754881329628,
+        "rel_rmse_mlp": 0.05192378099665042,
+        "rel_rmse_physics": 0.10149670108877935,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 2,
+        "n_samples": 109,
+        "conc_min_ppmv": 50.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.05697624434256136,
+        "rel_rmse_mlp": 0.03428885837597498,
+        "rel_rmse_physics": 0.07514081092427942,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 3,
+        "n_samples": 240,
+        "conc_min_ppmv": 25.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.16348246218334278,
+        "rel_rmse_mlp": 0.15531834782579523,
+        "rel_rmse_physics": 0.1546955604062352,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 4,
+        "n_samples": 30,
+        "conc_min_ppmv": 100.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.5742988260715277,
+        "rel_rmse_mlp": 0.594449737993098,
+        "rel_rmse_physics": 0.585545863418263,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 5,
+        "n_samples": 46,
+        "conc_min_ppmv": 200.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.05607328000572603,
+        "rel_rmse_mlp": 0.051693283240372444,
+        "rel_rmse_physics": 0.1651431000703947,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 6,
+        "n_samples": 29,
+        "conc_min_ppmv": 50.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.1753348956545443,
+        "rel_rmse_mlp": 0.16229702831378123,
+        "rel_rmse_physics": 0.2892443699218663,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 7,
+        "n_samples": 744,
+        "conc_min_ppmv": 2.5,
+        "conc_max_ppmv": 300.0,
+        "rel_rmse_ridge": 0.4793756642145861,
+        "rel_rmse_mlp": 0.373452437517701,
+        "rel_rmse_physics": 0.6490712983134814,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 8,
+        "n_samples": 33,
+        "conc_min_ppmv": 100.0,
+        "conc_max_ppmv": 120.0,
+        "rel_rmse_ridge": 0.5439405770536231,
+        "rel_rmse_mlp": 0.24756293370992954,
+        "rel_rmse_physics": 0.7758367847661383,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 9,
+        "n_samples": 75,
+        "conc_min_ppmv": 100.0,
+        "conc_max_ppmv": 100.0,
+        "rel_rmse_ridge": 0.5618062417104326,
+        "rel_rmse_mlp": 0.7543660461206452,
+        "rel_rmse_physics": 0.6626882104715069,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 10,
+        "n_samples": 600,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.8353983558517821,
+        "rel_rmse_mlp": 0.8176270815047879,
+        "rel_rmse_physics": 0.8664298121529421,
+        "worsened_vs_mlp": true
+      }
+    ],
+    "acetone": [
+      {
+        "batch": 1,
+        "n_samples": 70,
+        "conc_min_ppmv": 25.0,
+        "conc_max_ppmv": 500.0,
+        "rel_rmse_ridge": 0.11835440955418758,
+        "rel_rmse_mlp": 0.1133202121446989,
+        "rel_rmse_physics": 0.16871419413058655,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 2,
+        "n_samples": 532,
+        "conc_min_ppmv": 12.0,
+        "conc_max_ppmv": 300.0,
+        "rel_rmse_ridge": 0.07480106946809106,
+        "rel_rmse_mlp": 0.07163321609380915,
+        "rel_rmse_physics": 0.09866616709361746,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 3,
+        "n_samples": 272,
+        "conc_min_ppmv": 50.0,
+        "conc_max_ppmv": 300.0,
+        "rel_rmse_ridge": 0.2339903932206848,
+        "rel_rmse_mlp": 0.2576383265338053,
+        "rel_rmse_physics": 0.22331620069448546,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 4,
+        "n_samples": 12,
+        "conc_min_ppmv": 250.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.19485983479767174,
+        "rel_rmse_mlp": 0.2665782139553851,
+        "rel_rmse_physics": 0.01853832301478211,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 5,
+        "n_samples": 63,
+        "conc_min_ppmv": 175.0,
+        "conc_max_ppmv": 500.0,
+        "rel_rmse_ridge": 0.1793389075634671,
+        "rel_rmse_mlp": 0.2645240018812541,
+        "rel_rmse_physics": 0.15852078766945196,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 6,
+        "n_samples": 606,
+        "conc_min_ppmv": 50.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.5093950119915853,
+        "rel_rmse_mlp": 0.5672515576565955,
+        "rel_rmse_physics": 0.2871280122979675,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 7,
+        "n_samples": 630,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 300.0,
+        "rel_rmse_ridge": 0.638499223971327,
+        "rel_rmse_mlp": 0.7158040639005137,
+        "rel_rmse_physics": 0.48568925471347146,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 8,
+        "n_samples": 143,
+        "conc_min_ppmv": 25.0,
+        "conc_max_ppmv": 500.0,
+        "rel_rmse_ridge": 0.7889421021716397,
+        "rel_rmse_mlp": 0.8424824564353821,
+        "rel_rmse_physics": 0.663538019419053,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 9,
+        "n_samples": 78,
+        "conc_min_ppmv": 100.0,
+        "conc_max_ppmv": 100.0,
+        "rel_rmse_ridge": 0.5958449145667383,
+        "rel_rmse_mlp": 0.6123560576039461,
+        "rel_rmse_physics": 0.4745623170260575,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 10,
+        "n_samples": 600,
+        "conc_min_ppmv": 50.0,
+        "conc_max_ppmv": 1000.0,
+        "rel_rmse_ridge": 0.5999442049005623,
+        "rel_rmse_mlp": 0.6160879626418976,
+        "rel_rmse_physics": 0.5701973593466626,
+        "worsened_vs_mlp": false
+      }
+    ],
+    "toluene": [
+      {
+        "batch": 1,
+        "n_samples": 74,
+        "conc_min_ppmv": 5.0,
+        "conc_max_ppmv": 75.0,
+        "rel_rmse_ridge": 0.12406711456326568,
+        "rel_rmse_mlp": 0.048319796338870534,
+        "rel_rmse_physics": 0.14626781859821586,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 2,
+        "n_samples": 5,
+        "conc_min_ppmv": 75.0,
+        "conc_max_ppmv": 75.0,
+        "rel_rmse_ridge": 0.15571651931354602,
+        "rel_rmse_mlp": 0.03599057517292847,
+        "rel_rmse_physics": 0.09946406254867357,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 6,
+        "n_samples": 467,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 100.0,
+        "rel_rmse_ridge": 0.2472397912402198,
+        "rel_rmse_mlp": 0.7837149500247194,
+        "rel_rmse_physics": 0.15750533842905934,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 7,
+        "n_samples": 568,
+        "conc_min_ppmv": 1.0,
+        "conc_max_ppmv": 230.0,
+        "rel_rmse_ridge": 0.5623480274657093,
+        "rel_rmse_mlp": 0.8919000280717464,
+        "rel_rmse_physics": 0.47588291095674035,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 8,
+        "n_samples": 18,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 10.0,
+        "rel_rmse_ridge": 0.27927060538372017,
+        "rel_rmse_mlp": 0.8329423898316344,
+        "rel_rmse_physics": 0.29613807821131094,
+        "worsened_vs_mlp": false
+      },
+      {
+        "batch": 9,
+        "n_samples": 101,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 10.0,
+        "rel_rmse_ridge": 0.5253443062458879,
+        "rel_rmse_mlp": 0.6958226050408856,
+        "rel_rmse_physics": 1.1436994216674947,
+        "worsened_vs_mlp": true
+      },
+      {
+        "batch": 10,
+        "n_samples": 600,
+        "conc_min_ppmv": 1.0,
+        "conc_max_ppmv": 100.0,
+        "rel_rmse_ridge": 0.7204612351599337,
+        "rel_rmse_mlp": 0.8244384664934762,
+        "rel_rmse_physics": 0.6713807878438597,
+        "worsened_vs_mlp": false
+      }
+    ]
+  },
+  "ambiguity_analysis": {
+    "pca_explained_variance_top5": [
+      0.7207457276219573,
+      0.2149269648031598,
+      0.034902477068859385,
+      0.013224032568793363,
+      0.005744056259604756
+    ],
+    "beta_pca_collinearity": {
+      "ethanol": {
+        "beta_norm": 2.283660650253296,
+        "abs_cos_beta_pc1": 0.9650453702969706,
+        "abs_cos_beta_pc2": 0.2507276221879649
+      },
+      "ethylene": {
+        "beta_norm": 2.3297905921936035,
+        "abs_cos_beta_pc1": 0.9968435086788285,
+        "abs_cos_beta_pc2": 0.03346445984684234
+      },
+      "ammonia": {
+        "beta_norm": 2.240898609161377,
+        "abs_cos_beta_pc1": 0.9933469331728582,
+        "abs_cos_beta_pc2": 0.023594731240284737
+      },
+      "acetaldehyde": {
+        "beta_norm": 1.9395653009414673,
+        "abs_cos_beta_pc1": 0.9925709629414189,
+        "abs_cos_beta_pc2": 0.11870594993361226
+      },
+      "acetone": {
+        "beta_norm": 2.9686646461486816,
+        "abs_cos_beta_pc1": 0.972476870150881,
+        "abs_cos_beta_pc2": 0.2303026568158936
+      },
+      "toluene": {
+        "beta_norm": 2.3975114822387695,
+        "abs_cos_beta_pc1": 0.9554972298097233,
+        "abs_cos_beta_pc2": 0.29050277392675966
+      }
+    },
+    "mean_ln_conc_by_batch": {
+      "ethanol": {
+        "batch_1": 4.476073386188641,
+        "batch_2": 4.57245527291949,
+        "batch_3": 4.696591932416052,
+        "batch_4": 5.0806754708105855,
+        "batch_5": 5.128764889916179,
+        "batch_6": 3.995160159714266,
+        "batch_7": 4.4559019277455665,
+        "batch_8": 2.302585092994046,
+        "batch_9": 2.3025850929940455,
+        "batch_10": 4.34927901974481
+      },
+      "ethylene": {
+        "batch_1": 4.437694700371245,
+        "batch_2": 4.6709019496460975,
+        "batch_3": 4.728487299274756,
+        "batch_4": 4.605170185988093,
+        "batch_5": 4.664061703816283,
+        "batch_6": 4.027254067962587,
+        "batch_7": 4.55912890516108,
+        "batch_8": 2.302585092994046,
+        "batch_9": 2.302585092994047,
+        "batch_10": 4.44169864381947
+      },
+      "ammonia": {
+        "batch_1": 5.922831768349823,
+        "batch_2": 5.562668534544499,
+        "batch_3": 5.240151799195088,
+        "batch_4": 5.521460917862245,
+        "batch_5": 5.521460917862245,
+        "batch_6": 5.470380433645237,
+        "batch_7": 4.8656661383616875,
+        "batch_8": 4.6287061249622585,
+        "batch_9": 4.783845311646166,
+        "batch_10": 5.865183596825062
+      },
+      "acetaldehyde": {
+        "batch_1": 4.518882851435748,
+        "batch_2": 4.849263253417648,
+        "batch_3": 4.729317082175752,
+        "batch_4": 4.971686478737753,
+        "batch_5": 5.375932514831241,
+        "batch_6": 5.173815252684485,
+        "batch_7": 4.358531213022058,
+        "batch_8": 4.6217448729693595,
+        "batch_9": 4.605170185988092,
+        "batch_10": 4.441698643819469
+      },
+      "acetone": {
+        "batch_1": 5.135195408078521,
+        "batch_2": 5.158476465524197,
+        "batch_3": 5.023226938047776,
+        "batch_4": 5.521460917862245,
+        "batch_5": 5.278363881101793,
+        "batch_6": 4.55657451098956,
+        "batch_7": 5.030520022633404,
+        "batch_8": 4.117703328337013,
+        "batch_9": 4.605170185988091,
+        "batch_10": 5.865183596825062
+      },
+      "toluene": {
+        "batch_1": 3.4588608798609815,
+        "batch_2": 4.31748811353631,
+        "batch_6": 3.823204510641149,
+        "batch_7": 3.511607891080103,
+        "batch_8": 2.3025850929940455,
+        "batch_9": 2.302585092994046,
+        "batch_10": 3.2943588517586666
+      }
+    },
+    "worsened_batches_overall_vs_mlp": [
+      5
+    ],
+    "worsened_gas_batch_pairs_vs_mlp": [
+      {
+        "gas": "ethanol",
+        "batch": 5,
+        "n_samples": 28,
+        "conc_min_ppmv": 100.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.5191002645989792,
+        "rel_rmse_mlp": 0.4074857820841372,
+        "rel_rmse_physics": 0.8061887422994063,
+        "worsened_vs_mlp": true
+      },
+      {
+        "gas": "ethanol",
+        "batch": 7,
+        "n_samples": 649,
+        "conc_min_ppmv": 2.5,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.9607184079653966,
+        "rel_rmse_mlp": 0.6710901942341714,
+        "rel_rmse_physics": 0.69290822366641,
+        "worsened_vs_mlp": true
+      },
+      {
+        "gas": "ethylene",
+        "batch": 5,
+        "n_samples": 40,
+        "conc_min_ppmv": 50.0,
+        "conc_max_ppmv": 225.0,
+        "rel_rmse_ridge": 3.0057882250204253,
+        "rel_rmse_mlp": 0.12819931759671443,
+        "rel_rmse_physics": 0.2264219041295313,
+        "worsened_vs_mlp": true
+      },
+      {
+        "gas": "ethylene",
+        "batch": 8,
+        "n_samples": 30,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 10.0,
+        "rel_rmse_ridge": 3.680482412397514,
+        "rel_rmse_mlp": 1.0173813498312183,
+        "rel_rmse_physics": 1.1899615446764182,
+        "worsened_vs_mlp": true
+      },
+      {
+        "gas": "ethylene",
+        "batch": 10,
+        "n_samples": 600,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.5745039115555981,
+        "rel_rmse_mlp": 0.43970193869122004,
+        "rel_rmse_physics": 0.48917995873415876,
+        "worsened_vs_mlp": true
+      },
+      {
+        "gas": "ammonia",
+        "batch": 4,
+        "n_samples": 12,
+        "conc_min_ppmv": 250.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.2900321743194478,
+        "rel_rmse_mlp": 0.20565696451072715,
+        "rel_rmse_physics": 0.2695971609385823,
+        "worsened_vs_mlp": true
+      },
+      {
+        "gas": "ammonia",
+        "batch": 5,
+        "n_samples": 20,
+        "conc_min_ppmv": 250.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.2118329101402417,
+        "rel_rmse_mlp": 0.25170851685302414,
+        "rel_rmse_physics": 0.5340597272951899,
+        "worsened_vs_mlp": true
+      },
+      {
+        "gas": "ammonia",
+        "batch": 6,
+        "n_samples": 110,
+        "conc_min_ppmv": 50.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.48944075394359643,
+        "rel_rmse_mlp": 0.363867511615673,
+        "rel_rmse_physics": 0.7019474313254169,
+        "worsened_vs_mlp": true
+      },
+      {
+        "gas": "acetaldehyde",
+        "batch": 5,
+        "n_samples": 46,
+        "conc_min_ppmv": 200.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.05607328000572603,
+        "rel_rmse_mlp": 0.051693283240372444,
+        "rel_rmse_physics": 0.1651431000703947,
+        "worsened_vs_mlp": true
+      },
+      {
+        "gas": "acetaldehyde",
+        "batch": 6,
+        "n_samples": 29,
+        "conc_min_ppmv": 50.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.1753348956545443,
+        "rel_rmse_mlp": 0.16229702831378123,
+        "rel_rmse_physics": 0.2892443699218663,
+        "worsened_vs_mlp": true
+      },
+      {
+        "gas": "acetaldehyde",
+        "batch": 7,
+        "n_samples": 744,
+        "conc_min_ppmv": 2.5,
+        "conc_max_ppmv": 300.0,
+        "rel_rmse_ridge": 0.4793756642145861,
+        "rel_rmse_mlp": 0.373452437517701,
+        "rel_rmse_physics": 0.6490712983134814,
+        "worsened_vs_mlp": true
+      },
+      {
+        "gas": "acetaldehyde",
+        "batch": 8,
+        "n_samples": 33,
+        "conc_min_ppmv": 100.0,
+        "conc_max_ppmv": 120.0,
+        "rel_rmse_ridge": 0.5439405770536231,
+        "rel_rmse_mlp": 0.24756293370992954,
+        "rel_rmse_physics": 0.7758367847661383,
+        "worsened_vs_mlp": true
+      },
+      {
+        "gas": "acetaldehyde",
+        "batch": 10,
+        "n_samples": 600,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 250.0,
+        "rel_rmse_ridge": 0.8353983558517821,
+        "rel_rmse_mlp": 0.8176270815047879,
+        "rel_rmse_physics": 0.8664298121529421,
+        "worsened_vs_mlp": true
+      },
+      {
+        "gas": "toluene",
+        "batch": 9,
+        "n_samples": 101,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 10.0,
+        "rel_rmse_ridge": 0.5253443062458879,
+        "rel_rmse_mlp": 0.6958226050408856,
+        "rel_rmse_physics": 1.1436994216674947,
+        "worsened_vs_mlp": true
+      }
+    ]
+  },
+  "figures": [
+    "results/figures/uci270_b1_ema_vs_steady_state.png",
+    "results/figures/uci270_b3_rel_rmse_comparison.png",
+    "results/figures/uci270_ambiguity_analysis.png"
+  ]
+}
