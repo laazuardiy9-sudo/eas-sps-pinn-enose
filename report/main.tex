@@ -23,10 +23,9 @@
 \title{Physics-Informed Neural Network (PINN) dan Pengolahan Sinyal Digital untuk Identifikasi Dinamika, Estimasi Konsentrasi, dan Kompensasi Drift pada Larik Sensor Gas MOX}
 
 \author{
-\IEEEauthorblockN{Laazuardiy (2042251073)\IEEEauthorrefmark{1}, Oktorio Pancadarma\IEEEauthorrefmark{2}, Pandu Arviansyah (2042251002)\IEEEauthorrefmark{3}}
-\IEEEauthorblockA{Departemen Teknik Instrumentasi, Fakultas Vokasi, Institut Teknologi Sepuluh Nopember (ITS)\\
-Surabaya, Indonesia\\
-Email: \IEEEauthorrefmark{1}2042251073@student.its.ac.id, \IEEEauthorrefmark{2}oktorio.p2@gmail.com, \IEEEauthorrefmark{3}2042251002@student.its.ac.id}
+\IEEEauthorblockN{Muhammad Iqbal Lazuardi (2042251073)\IEEEauthorrefmark{1}, Oktorio Panca Darma (2042251094)\IEEEauthorrefmark{2},\\ Pandu Arviansyah (2042251002)\IEEEauthorrefmark{3}}
+\IEEEauthorblockA{Departemen Teknik Instrumentasi, Fakultas Vokasi, Institut Teknologi Sepuluh Nopember (ITS), Surabaya, Indonesia\\
+Email: \IEEEauthorrefmark{1}2042251073@student.its.ac.id, \IEEEauthorrefmark{2}2042251094@student.its.ac.id, \IEEEauthorrefmark{3}2042251002@student.its.ac.id}
 }
 
 \maketitle
@@ -48,7 +47,7 @@ Larik sensor gas berbasis semikonduktor oksida logam (\emph{metal-oxide}, MOX) b
 Pendekatan \emph{Physics-Informed Neural Network} (PINN) memadukan kapasitas aproksimasi jaringan saraf tiruan dengan persamaan diferensial fisis sensor untuk meningkatkan efisiensi label, keterjelasan parameter fisis, dan ketahanan ekstrapolasi. Proyek ini mengintegrasikan tiga dataset publik UCI:
 \begin{enumerate}
   \item \textbf{UCI~322 (Dynamic Gas Mixtures)}~\cite{fonollosa2015}: 2 rekaman campuran biner (\texttt{ethylene\_CO} dan \texttt{ethylene\_methane}) berdurasi $\sim 11{,}6\text{ jam}$ pada $100\text{ Hz}$ dengan 16 kanal sensor (Bagian 1.1--1.5, Bagian 2/P1, Bagian 3/P2 oleh Pandu).
-  \item \textbf{UCI~308 (Flow Modulation)}~\cite{burgues2018}: 58 pengukuran $\times$ 16 sensor $\times$ 7500 sampel pada $25\text{ Hz}$ dengan modulasi aliran pernapasan (Bagian 1.6, Bagian 4/P3, dan pustaka DSP inti oleh Laazuardiy).
+  \item \textbf{UCI~308 (Flow Modulation)}~\cite{burgues2018}: 58 pengukuran $\times$ 16 sensor $\times$ 7500 sampel pada $25\text{ Hz}$ dengan modulasi aliran pernapasan (Bagian 1.6, Bagian 4/P3, dan pustaka DSP inti oleh Lazuardi).
   \item \textbf{UCI~270 (Gas Sensor Array Drift, 36 Bulan)}~\cite{vergara2012}: 13.910 sampel berdimensi 128 fitur dalam 10 batch kronologis (Bagian Bonus B.1--B.3 oleh Oktorio).
 \end{enumerate}
 
